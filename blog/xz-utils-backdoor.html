@@ -8,252 +8,42 @@
     <meta property="og:description" content="How a two-year social engineering campaign nearly backdoored SSH across Linux, and how it was caught.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tohzzicklao.github.io/blog/xz-utils-backdoor.html">
-    <meta name="theme-color" content="#14161a">
+    <meta name="theme-color" content="#f7c815">
     <link rel="canonical" href="https://tohzzicklao.github.io/blog/xz-utils-backdoor.html">
     <title>The xz-utils Backdoor | José Antonio Nicolás</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2314161a'/%3E%3Ctext x='50' y='66' font-family='Arial,sans-serif' font-size='46' font-weight='700' text-anchor='middle' fill='%237fa8c9'%3EJA%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff8674'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #14161a;
-            --panel: rgba(26, 29, 34, 0.72);
-            --line: rgba(255, 255, 255, 0.08);
-            --line-strong: rgba(255, 255, 255, 0.2);
-            --text: #e6edf5;
-            --muted: #8794a6;
-            --dim: #566275;
-            --cyber: #7fa8c9;
-            --neural: #a0a8b8;
-            --alert: #d97a7a;
-            --glow-c: transparent;
-            --glow-n: transparent;
-            --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
-            --display: 'Space Grotesk', 'Inter', sans-serif;
-            --sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
-            --radius: 14px;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: var(--sans);
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-        ::selection { background: var(--cyber); color: var(--bg); }
-        a { color: inherit; }
-        strong { color: #fff; font-weight: 600; }
-        code {
-            font-family: var(--mono);
-            font-size: 0.85em;
-            padding: 0.1rem 0.35rem;
-            border-radius: 5px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.07);
-            word-break: break-word;
-        }
-
-        .bg-glow { display: none;
-            position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            background:
-                radial-gradient(600px 400px at 15% 10%, var(--glow-n), transparent 70%),
-                radial-gradient(700px 500px at 90% 40%, rgba(127, 168, 201, 0.10), transparent 70%);
-        }
-        main, footer, .nav { position: relative; z-index: 1; }
-
-        /* ══════════ NAV ══════════ */
-        .nav {
-            position: sticky; top: 0;
-            z-index: 100;
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 1rem;
-            padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
-            background: rgba(20, 22, 26, 0.7);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--line);
-        }
-        .brand {
-            font-family: var(--mono);
-            font-size: 0.9rem;
-            text-decoration: none;
-            color: var(--text);
-            white-space: nowrap;
-        }
-        .brand .p { color: var(--cyber); }
-        .brand .h { color: var(--neural); }
-        .back {
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            text-decoration: none;
-            color: var(--muted);
-            padding: 0.4rem 0.7rem;
-            border-radius: 8px;
-            transition: color 0.2s, background 0.2s;
-        }
-        .back:hover { color: var(--cyber); background: rgba(255,255,255,0.04); }
-
-        /* ══════════ ARTICLE ══════════ */
-        .wrap { max-width: 780px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
-        .post-head { padding: 4rem 0 2.5rem; }
-        .sec-label {
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            color: var(--cyber);
-            letter-spacing: 0.08em;
-            display: inline-flex; align-items: center; gap: 0.6rem;
-            margin-bottom: 0.9rem;
-        }
-        .sec-label::after {
-            content: ''; width: 48px; height: 1px;
-            background: linear-gradient(90deg, var(--cyber), transparent);
-        }
-        h1 {
-            font-family: var(--display);
-            font-size: clamp(2rem, 5vw, 3rem);
-            font-weight: 700;
-            line-height: 1.08;
-            letter-spacing: -0.03em;
-            margin-bottom: 1rem;
-        }
-        h1 .grad {
-            background: linear-gradient(100deg, var(--cyber) 0%, #9fb8d0 45%, var(--neural) 100%);
-            -webkit-background-clip: text; background-clip: text;
-            color: transparent;
-        }
-        .meta { font-family: var(--mono); font-size: 0.75rem; color: var(--dim); }
-        .lead { color: var(--muted); font-size: 1.08rem; margin-top: 1.5rem; }
-        .lead + .lead { margin-top: 1rem; }
-
-        .panel {
-            position: relative;
-            background: var(--panel);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-        }
-
-        .callout {
-            padding: 1.3rem 1.5rem;
-            margin: 0 0 1.3rem;
-            border-color: rgba(255, 77, 109, 0.35);
-            background: rgba(255, 77, 109, 0.05);
-            color: var(--muted);
-        }
-        .callout strong { color: var(--alert); }
-
-        .quote {
-            margin: 1.4rem 0;
-            padding: 1.1rem 1.4rem;
-            border-left: 2px solid var(--neural);
-            font-family: var(--mono);
-            font-size: 0.85rem;
-            color: var(--text);
-        }
-        .quote span { display: block; margin-top: 0.5rem; font-size: 0.72rem; color: var(--dim); }
-
-        .outro { color: var(--muted); margin: 2rem 0 0; }
-
-        .prose { margin: 2.5rem 0; }
-        .prose h2 {
-            display: flex; align-items: baseline; gap: 0.7rem;
-            font-family: var(--display);
-            font-size: 1.4rem; font-weight: 600;
-            margin-bottom: 1rem;
-        }
-        .prose h2 span { font-family: var(--mono); font-size: 0.75rem; color: var(--neural); font-weight: 500; }
-        .prose p { color: var(--muted); margin-bottom: 1rem; }
-        .prose em { color: var(--text); font-style: normal; }
-        .table-wrap { overflow-x: auto; margin: 0 0 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
-        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-        th, td { text-align: left; vertical-align: top; padding: 0.75rem 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        th { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; color: var(--cyber); text-transform: uppercase; letter-spacing: 0.06em; border-bottom-color: var(--line); }
-        td { color: var(--muted); min-width: 9rem; }
-        td:first-child { color: var(--text); white-space: nowrap; min-width: 0; font-family: var(--mono); font-size: 0.8rem; }
-        tr:last-child td { border-bottom: none; }
-
-        .lead, .prose p, .outro { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-        .cite { font-family: var(--mono); font-size: 0.65em; line-height: 0; margin-left: 0.1em; }
-        .cite a { color: var(--cyber); text-decoration: none; }
-        .cite a:hover { text-decoration: underline; }
-        .sources li { scroll-margin-top: 90px; }
-        .sources li:target { color: var(--text); }
-        .sources { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-        .sources h2 { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--cyber); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.9rem; }
-        .sources ol { padding-left: 1.3rem; display: grid; gap: 0.5rem; }
-        .sources li { color: var(--dim); font-size: 0.82rem; }
-        .sources li::marker { font-family: var(--mono); color: var(--dim); }
-        .sources a { color: var(--muted); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-        .sources a:hover { color: var(--cyber); }
-
-        /* diagrams */
-        .fig { margin: 1.6rem 0; }
-        .fig-scroll { overflow-x: auto; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
-        .fig svg { display: block; width: 100%; min-width: 520px; height: auto; }
-        .fig figcaption { font-family: var(--mono); font-size: 0.72rem; color: var(--dim); margin-top: 0.6rem; text-align: center; }
-        .d-box { fill: rgba(255,255,255,0.025); stroke: var(--line-strong); stroke-width: 1.2; }
-        .d-box.hw { fill: rgba(160, 168, 184, 0.07); stroke: rgba(160, 168, 184, 0.5); }
-        .d-box.hot { fill: rgba(255,77,109,0.08); stroke: rgba(255,77,109,0.6); }
-        .d-h { font-family: var(--mono); font-size: 13px; fill: var(--cyber); letter-spacing: 0.05em; }
-        .d-t { font-family: var(--display); font-size: 15px; font-weight: 600; fill: var(--text); }
-        .d-s { font-family: var(--sans); font-size: 12px; fill: var(--muted); }
-        .d-m { font-family: var(--mono); font-size: 12px; fill: var(--text); }
-        .d-m.ok { fill: var(--cyber); }
-        .d-m.alert { fill: var(--alert); }
-        .d-arrow { stroke: var(--cyber); stroke-width: 1.5; }
-        .d-arrow.hot { stroke: var(--alert); }
-        .d-head { fill: var(--cyber); }
-        .d-head.hot { fill: var(--alert); }
-
-        /* ══════════ FOOTER ══════════ */
-        footer {
-            margin-top: 5rem;
-            border-top: 1px solid var(--line);
-            padding: 1.8rem 0;
-        }
-        footer .wrap {
-            display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-            font-family: var(--mono); font-size: 0.75rem; color: var(--dim);
-        }
-        footer a { color: var(--muted); text-decoration: none; }
-        footer a:hover { color: var(--cyber); }
-
-        a:focus-visible {
-            outline: 2px solid var(--cyber);
-            outline-offset: 3px;
-            border-radius: 8px;
-        }
-
-        @media print {
-            .bg-glow, .nav { display: none !important; }
-            body { background: #fff; color: #111; }
-            strong, h1 .grad { color: #111; -webkit-text-fill-color: #111; }
-            .panel { background: none; border-color: #ccc; backdrop-filter: none; break-inside: avoid; }
-            .fig-scroll { background: #14161a; }
-            p, li, .meta { color: #333 !important; }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
-    <div class="bg-glow" aria-hidden="true"></div>
-
-    <nav class="nav">
-        <a href="../index.html" class="brand"><span class="p">jose@</span><span class="h">ai-sec</span>:~$</a>
-        <a href="index.html" class="back">cd ../blog</a>
-    </nav>
+    <header class="cover c-xz">
+        <div class="page">
+        <nav class="nav">
+            <a href="../index.html">José Antonio Nicolás</a>
+            <div>
+                <a href="index.html">Blog</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../index.html#experience">Experience</a>
+                <a href="../index.html#research">Research</a>
+                <a href="../index.html#contact">Contact</a>
+            </div>
+        </nav>
+        <div class="cover-in">
+            <div>
+                <h1>Half a second too slow: the <span class="nb">xz-utils</span> backdoor</h1>
+                <p class="meta">Deep dive, July 7, 2026</p>
+            </div>
+            <img src="covers/xz-utils-backdoor.svg" alt="" width="400" height="400">
+        </div>
+        </div>
+    </header>
 
     <main>
         <article class="wrap">
-            <header class="post-head">
-                <div class="sec-label">BLOG // DEEP DIVE</div>
-                <h1>Half a second too slow: <span class="grad">the xz-utils backdoor</span></h1>
-                <div class="meta">July 7, 2026 | José Antonio Nicolás Navarro</div>
+            <div class="leads">
                 <p class="lead">
                     In March 2024, a database developer noticed that his SSH logins were taking about half a second longer than
                     they should. Most of us would have blamed the Wi-Fi. He started digging instead, and ended up exposing what
@@ -264,9 +54,9 @@
                     one volunteer. The weapon wasn't an exploit. It was <strong>two years of being helpful</strong>, and a few
                     well-placed emails about how slow things were.
                 </p>
-            </header>
+            </div>
 
-            <div class="panel callout">
+            <div class="callout">
                 <strong>Before anyone gets ideas:</strong> this is an educational analysis. Everything in it comes from information
                 already publicly available (the original disclosure, public timelines, the maintainer's statements and public
                 technical analyses), all linked in the sources at the bottom. I haven't analysed the backdoor binary myself, and the
@@ -315,7 +105,7 @@
                 <p>
                     On June 8, 2022, Collin replied with a level of honesty that is hard to read in hindsight:
                 </p>
-                <div class="panel quote">
+                <div class="quote">
                     "I haven't lost interest but my ability to care has been fairly limited mostly due to longterm mental health
                     issues but also due to some other things."
                     <span>Lasse Collin, xz-devel, June 2022<sup class="cite"><a href="#src-2">2</a></sup></span>
@@ -433,7 +223,7 @@
                     <code>0.299s</code> now took <code>0.807s</code>.<sup class="cite"><a href="#src-1">1</a></sup> He dug in, found
                     the injected build script, and on March 29, 2024, posted to the oss-security mailing list:
                 </p>
-                <div class="panel quote">
+                <div class="quote">
                     "The upstream xz repository and the xz tarballs have been backdoored."
                     <span>Andres Freund, oss-security, March 29, 2024<sup class="cite"><a href="#src-1">1</a></sup></span>
                 </div>
@@ -528,9 +318,9 @@
     </main>
 
     <footer>
-        <div class="wrap">
+        <div class="page">
             <span>© 2026 José Antonio Nicolás Navarro</span>
-            <a href="index.html">← back</a>
+            <a href="index.html">All posts</a>
         </div>
     </footer>
 

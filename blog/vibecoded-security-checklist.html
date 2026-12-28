@@ -8,288 +8,42 @@
     <meta property="og:description" content="A practical security checklist for apps built with AI coding assistants.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tohzzicklao.github.io/blog/vibecoded-security-checklist.html">
-    <meta name="theme-color" content="#14161a">
+    <meta name="theme-color" content="#c5c0f2">
     <link rel="canonical" href="https://tohzzicklao.github.io/blog/vibecoded-security-checklist.html">
     <title>Security Checklist for Vibecoded Apps | José Antonio Nicolás</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2314161a'/%3E%3Ctext x='50' y='66' font-family='Arial,sans-serif' font-size='46' font-weight='700' text-anchor='middle' fill='%237fa8c9'%3EJA%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff8674'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #14161a;
-            --panel: rgba(26, 29, 34, 0.72);
-            --line: rgba(255, 255, 255, 0.08);
-            --line-strong: rgba(255, 255, 255, 0.2);
-            --text: #e6edf5;
-            --muted: #8794a6;
-            --dim: #566275;
-            --cyber: #7fa8c9;
-            --neural: #a0a8b8;
-            --alert: #d97a7a;
-            --glow-c: transparent;
-            --glow-n: transparent;
-            --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
-            --display: 'Space Grotesk', 'Inter', sans-serif;
-            --sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
-            --radius: 14px;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: var(--sans);
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-        ::selection { background: var(--cyber); color: var(--bg); }
-        a { color: inherit; }
-        strong { color: #fff; font-weight: 600; }
-        code {
-            font-family: var(--mono);
-            font-size: 0.85em;
-            padding: 0.1rem 0.35rem;
-            border-radius: 5px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.07);
-            word-break: break-word;
-        }
-
-        .bg-glow { display: none;
-            position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            background:
-                radial-gradient(600px 400px at 15% 10%, var(--glow-n), transparent 70%),
-                radial-gradient(700px 500px at 90% 40%, rgba(127, 168, 201, 0.10), transparent 70%);
-        }
-        main, footer, .nav { position: relative; z-index: 1; }
-
-        /* ══════════ NAV ══════════ */
-        .nav {
-            position: sticky; top: 0;
-            z-index: 100;
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 1rem;
-            padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
-            background: rgba(20, 22, 26, 0.7);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--line);
-        }
-        .brand {
-            font-family: var(--mono);
-            font-size: 0.9rem;
-            text-decoration: none;
-            color: var(--text);
-            white-space: nowrap;
-        }
-        .brand .p { color: var(--cyber); }
-        .brand .h { color: var(--neural); }
-        .back {
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            text-decoration: none;
-            color: var(--muted);
-            padding: 0.4rem 0.7rem;
-            border-radius: 8px;
-            transition: color 0.2s, background 0.2s;
-        }
-        .back:hover { color: var(--cyber); background: rgba(255,255,255,0.04); }
-
-        /* ══════════ ARTICLE ══════════ */
-        .wrap { max-width: 780px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
-        .post-head { padding: 4rem 0 2.5rem; }
-        .sec-label {
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            color: var(--cyber);
-            letter-spacing: 0.08em;
-            display: inline-flex; align-items: center; gap: 0.6rem;
-            margin-bottom: 0.9rem;
-        }
-        .sec-label::after {
-            content: ''; width: 48px; height: 1px;
-            background: linear-gradient(90deg, var(--cyber), transparent);
-        }
-        h1 {
-            font-family: var(--display);
-            font-size: clamp(2rem, 5vw, 3rem);
-            font-weight: 700;
-            line-height: 1.08;
-            letter-spacing: -0.03em;
-            margin-bottom: 1rem;
-        }
-        h1 .grad {
-            background: linear-gradient(100deg, var(--cyber) 0%, #9fb8d0 45%, var(--neural) 100%);
-            -webkit-background-clip: text; background-clip: text;
-            color: transparent;
-        }
-        .meta { font-family: var(--mono); font-size: 0.75rem; color: var(--dim); }
-        .lead { color: var(--muted); font-size: 1.08rem; margin-top: 1.5rem; }
-        .lead + .lead { margin-top: 1rem; }
-
-        .panel {
-            position: relative;
-            background: var(--panel);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-        }
-        /* toolbar */
-        .toolbar {
-            position: sticky; top: var(--nav-h, 64px); z-index: 50;
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.2rem;
-            padding: 0.8rem 1rem;
-            margin-bottom: 1.3rem;
-            background: rgba(20, 22, 26, 0.88);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-        }
-        .progress { display: flex; align-items: center; gap: 0.8rem; flex: 1 1 220px; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
-        .bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
-        .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyber), var(--neural)); transition: width 0.3s; }
-        .tools { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-        .tools button {
-            font-family: var(--mono); font-size: 0.72rem;
-            color: var(--muted);
-            background: rgba(255,255,255,0.02);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 0.35rem 0.65rem;
-            cursor: pointer;
-            transition: color 0.2s, border-color 0.2s;
-        }
-        .tools button:hover, .tools button[aria-pressed="true"] { color: var(--cyber); border-color: var(--line-strong); }
-
-        /* sections */
-        .block { margin-bottom: 0.9rem; }
-        .block summary {
-            display: flex; align-items: center; gap: 0.8rem;
-            padding: 1rem 1.3rem;
-            cursor: pointer;
-            list-style: none;
-        }
-        .block summary::-webkit-details-marker { display: none; }
-        .block summary::after {
-            content: '›';
-            font-family: var(--mono); color: var(--dim);
-            transition: transform 0.2s;
-        }
-        .block[open] summary::after { transform: rotate(90deg); }
-        .block h2 {
-            flex: 1;
-            display: flex; align-items: baseline; gap: 0.7rem;
-            font-family: var(--display);
-            font-size: 1.1rem; font-weight: 600;
-        }
-        .block h2 span { font-family: var(--mono); font-size: 0.75rem; color: var(--neural); font-weight: 500; }
-        .count { font-family: var(--mono); font-size: 0.72rem; color: var(--dim); }
-        .count.done { color: var(--cyber); }
-
-        /* items */
-        .checks { list-style: none; border-top: 1px solid var(--line); }
-        .checks li + li { border-top: 1px solid rgba(255,255,255,0.04); }
-        .item {
-            display: flex; gap: 0.85rem; align-items: flex-start;
-            padding: 0.75rem 1.3rem;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .item:hover { background: rgba(255,255,255,0.02); }
-        .item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-        .box {
-            flex-shrink: 0;
-            width: 17px; height: 17px;
-            margin-top: 0.2rem;
-            border: 1.5px solid var(--line-strong);
-            border-radius: 5px;
-            display: grid; place-items: center;
-            transition: background 0.2s, border-color 0.2s;
-        }
-        .item input:checked + .box { background: var(--cyber); border-color: var(--cyber); }
-        .item input:checked + .box::after { content: '✓'; color: var(--bg); font-size: 0.7rem; font-weight: 700; line-height: 1; }
-        .item input:focus-visible + .box { outline: 2px solid var(--cyber); outline-offset: 2px; }
-        .txt { display: grid; gap: 0.15rem; min-width: 0; }
-        .ttl { color: var(--text); font-weight: 600; font-size: 0.95rem; }
-        .desc { color: var(--muted); font-size: 0.86rem; line-height: 1.55; }
-        .item input:checked ~ .txt .ttl { color: var(--dim); text-decoration: line-through; }
-        .item input:checked ~ .txt .desc { color: var(--dim); }
-        .tag {
-            font-family: var(--mono); font-size: 0.6rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.08em;
-            color: var(--alert);
-            border: 1px solid rgba(255, 77, 109, 0.4);
-            border-radius: 4px;
-            padding: 0.05rem 0.35rem;
-            margin-left: 0.5rem;
-            vertical-align: 0.15em;
-        }
-        .crit-only .checks li:not(.crit) { display: none; }
-        .crit-only .block:not(:has(.crit)) { display: none; }
-
-        .callout {
-            padding: 1.3rem 1.5rem;
-            margin: 2rem 0 1.3rem;
-            border-color: rgba(255, 77, 109, 0.35);
-            background: rgba(255, 77, 109, 0.05);
-            color: var(--muted);
-        }
-        .callout strong { color: var(--alert); }
-
-        .outro { color: var(--muted); margin: 2rem 0 0; }
-        .lead, .outro { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-
-        /* ══════════ FOOTER ══════════ */
-        footer {
-            margin-top: 5rem;
-            border-top: 1px solid var(--line);
-            padding: 1.8rem 0;
-        }
-        footer .wrap {
-            display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-            font-family: var(--mono); font-size: 0.75rem; color: var(--dim);
-        }
-        footer a { color: var(--muted); text-decoration: none; }
-        footer a:hover { color: var(--cyber); }
-
-        a:focus-visible {
-            outline: 2px solid var(--cyber);
-            outline-offset: 3px;
-            border-radius: 8px;
-        }
-
-        @media (max-width: 760px) {
-            .item, .block summary { padding-left: 1rem; padding-right: 1rem; }
-        }
-        @media print {
-            .bg-glow, .nav { display: none !important; }
-            body { background: #fff; color: #111; }
-            strong, h1 .grad { color: #111; -webkit-text-fill-color: #111; }
-            .panel { background: none; border-color: #ccc; backdrop-filter: none; break-inside: avoid; }
-            .toolbar { display: none; }
-            p, li, .meta { color: #333 !important; }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
-    <div class="bg-glow" aria-hidden="true"></div>
-
-    <nav class="nav">
-        <a href="../index.html" class="brand"><span class="p">jose@</span><span class="h">ai-sec</span>:~$</a>
-        <a href="index.html" class="back">cd ../blog</a>
-    </nav>
+    <header class="cover c-checklist">
+        <div class="page">
+        <nav class="nav">
+            <a href="../index.html">José Antonio Nicolás</a>
+            <div>
+                <a href="index.html">Blog</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../index.html#experience">Experience</a>
+                <a href="../index.html#research">Research</a>
+                <a href="../index.html#contact">Contact</a>
+            </div>
+        </nav>
+        <div class="cover-in">
+            <div>
+                <h1>Security Checklist for Vibecoded Apps</h1>
+                <p class="meta">Checklist, October 19, 2026</p>
+            </div>
+            <img src="covers/vibecoded-security-checklist.svg" alt="" width="400" height="400">
+        </div>
+        </div>
+    </header>
 
     <main>
         <article class="wrap">
-            <header class="post-head">
-                <div class="sec-label">BLOG // CHECKLIST</div>
-                <h1>Security Checklist for <span class="grad">Vibecoded Apps</span></h1>
-                <div class="meta">October 19, 2026 | José Antonio Nicolás Navarro</div>
+            <div class="leads">
                 <p class="lead">
                     AI coding assistants make it possible to go from idea to deployed app in an afternoon.
                     The problem is that they optimize for <strong>"it works"</strong>, not for <strong>"it's safe"</strong>.
@@ -306,7 +60,7 @@
                     This is the checklist I go through before a vibecoded app touches real users or real data.
                     None of it is exotic. Most of it takes minutes. Tick items as you go: progress is saved in your browser.
                 </p>
-            </header>
+            </div>
 
             <div class="toolbar" id="toolbar">
                 <div class="progress">
@@ -320,7 +74,7 @@
                 </div>
             </div>
 
-            <details class="panel block" open>
+            <details class="block" open>
                 <summary><h2><span>01</span>Secrets &amp; API keys</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li class="crit"><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">No secrets in the client.<span class="tag">critical</span></span><span class="desc">Everything in the bundle is public, including <code>NEXT_PUBLIC_</code>, <code>VITE_</code>, <code>REACT_APP_</code> and <code>EXPO_PUBLIC_</code> variables. Secret keys (<code>sk_</code>, <code>service_role</code>, DB URLs) live only on the server, never in <code>localStorage</code> or URLs. If the AI "fixes" an undefined variable by adding a public prefix, move the call to the server instead.</span></span></label></li>
@@ -329,7 +83,7 @@
                 </ul>
             </details>
 
-            <details class="panel block" open>
+            <details class="block" open>
                 <summary><h2><span>02</span>Authentication &amp; authorization</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Use a proven auth provider.</span><span class="desc">No hand-rolled password hashing, sessions or JWT validation. Cookies are <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>; reset and magic links are short-lived and single-use; cookie auth gets CSRF protection.</span></span></label></li>
@@ -339,7 +93,7 @@
                 </ul>
             </details>
 
-            <details class="panel block" open>
+            <details class="block" open>
                 <summary><h2><span>03</span>Input &amp; output handling</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Validate on the server, query safely.</span><span class="desc">Schema-validate every input (Zod, Pydantic) and use parameterized queries only. Redirect parameters like <code>?next=</code> accept only relative paths.</span></span></label></li>
@@ -349,7 +103,7 @@
                 </ul>
             </details>
 
-            <details class="panel block" open>
+            <details class="block" open>
                 <summary><h2><span>04</span>API &amp; backend</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li class="crit"><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Rate limits and cost caps.<span class="tag">critical</span></span><span class="desc">On login, sign-up, password reset, and anything that calls an LLM or sends email/SMS. Cap usage per user, not just globally.</span></span></label></li>
@@ -359,7 +113,7 @@
                 </ul>
             </details>
 
-            <details class="panel block" open>
+            <details class="block" open>
                 <summary><h2><span>05</span>Dependencies</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Every package is real and the right one.</span><span class="desc">LLMs hallucinate package names and attackers register them (slopsquatting). Check downloads, maintainer and repo before installing.</span></span></label></li>
@@ -367,7 +121,7 @@
                 </ul>
             </details>
 
-            <details class="panel block" open>
+            <details class="block" open>
                 <summary><h2><span>06</span>LLM features</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Assume prompt injection.</span><span class="desc">Any text the model reads (user input, web pages, documents, emails) can carry instructions. Model output is untrusted input.</span></span></label></li>
@@ -376,7 +130,7 @@
                 </ul>
             </details>
 
-            <details class="panel block" open>
+            <details class="block" open>
                 <summary><h2><span>07</span>Deployment</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">HTTPS and security headers.</span><span class="desc">HSTS, <code>Content-Security-Policy</code>, <code>X-Content-Type-Options: nosniff</code>, <code>frame-ancestors</code>.</span></span></label></li>
@@ -386,7 +140,7 @@
                 </ul>
             </details>
 
-            <details class="panel block" open>
+            <details class="block" open>
                 <summary><h2><span>08</span>Your AI coding agent</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li class="crit"><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">No production credentials.<span class="tag">critical</span></span><span class="desc">The agent works against a dev database with scoped tokens.</span></span></label></li>
@@ -395,7 +149,7 @@
                 </ul>
             </details>
 
-            <details class="panel block" open>
+            <details class="block" open>
                 <summary><h2><span>09</span>Process</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Read the diff.</span><span class="desc">Especially auth, database and anything touching money. Ask the AI for a security review too, then verify it.</span></span></label></li>
@@ -403,7 +157,7 @@
                 </ul>
             </details>
 
-            <div class="panel callout">
+            <div class="callout">
                 <strong>If you only do three things:</strong> keep secrets off the client, enforce authorization on the server
                 (RLS included), and rate limit anything that costs you money.
             </div>
@@ -416,18 +170,15 @@
     </main>
 
     <footer>
-        <div class="wrap">
+        <div class="page">
             <span>© 2026 José Antonio Nicolás Navarro</span>
-            <a href="index.html">← back</a>
+            <a href="index.html">All posts</a>
         </div>
     </footer>
 
     <script>
         (() => {
             const KEY = 'vibecoded-checklist-v2';
-            const setNavH = () => document.documentElement.style.setProperty('--nav-h', document.querySelector('.nav').offsetHeight + 'px');
-            setNavH();
-            addEventListener('resize', setNavH);
             const boxes = [...document.querySelectorAll('.item input')];
             const sections = [...document.querySelectorAll('details.block')];
             let saved = [];

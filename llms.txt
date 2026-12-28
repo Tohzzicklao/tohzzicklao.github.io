@@ -6,6 +6,10 @@
 
 - [Home](https://tohzzicklao.github.io/index.html): experience, featured projects, skills, education, awards and publications
 
+## Projects
+
+- [Low Latency ASIO for UMC22](https://github.com/Tohzzicklao/umc22-asio): open source low-latency ASIO driver for the Behringer UMC22 that mixes Windows audio into its output (C++17, GPL-3.0)
+
 ## Blog
 
 - [Blog index](https://tohzzicklao.github.io/blog/index.html): list of all posts
