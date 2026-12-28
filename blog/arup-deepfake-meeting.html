@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How the Arup deepfake scam worked: a pre-recorded video call, cloned voices, why detectors struggle outside the lab, and the question that would have ended it.">
+    <meta property="og:title" content="The Meeting Where Everyone Was Fake">
+    <meta property="og:description" content="How a pre-recorded video call cost Arup 25 million dollars, why neither people nor detectors reliably catch cloned voices, and why a simple question works better.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tohzzicklao.github.io/blog/arup-deepfake-meeting.html">
+    <meta name="theme-color" content="#1f2124">
+    <link rel="canonical" href="https://tohzzicklao.github.io/blog/arup-deepfake-meeting.html">
+    <meta property="og:site_name" content="José Antonio Nicolás Navarro">
+    <meta property="og:image" content="https://tohzzicklao.github.io/img/og/arup-deepfake-meeting.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Meeting Where Everyone Was Fake">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="author" content="José Antonio Nicolás Navarro">
+    <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+    <meta property="article:published_time" content="2026-12-28">
+    <meta property="article:author" content="https://tohzzicklao.github.io/">
+    <link rel="alternate" type="application/rss+xml" title="Blog | José Antonio Nicolás Navarro" href="../feed.xml">
+    <title>The Arup Deepfake Scam Explained: a $25M Fake Meeting</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2393c5ee'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://tohzzicklao.github.io/blog/arup-deepfake-meeting.html#article",
+      "headline": "The Meeting Where Everyone Was Fake",
+      "description": "How the Arup deepfake scam worked: a pre-recorded video call, cloned voices, why detectors struggle outside the lab, and the question that would have ended it.",
+      "url": "https://tohzzicklao.github.io/blog/arup-deepfake-meeting.html",
+      "mainEntityOfPage": "https://tohzzicklao.github.io/blog/arup-deepfake-meeting.html",
+      "image": "https://tohzzicklao.github.io/img/og/arup-deepfake-meeting.png",
+      "datePublished": "2026-12-28",
+      "inLanguage": "en",
+      "wordCount": 2346,
+      "author": {
+        "@type": "Person",
+        "@id": "https://tohzzicklao.github.io/#person",
+        "name": "José Antonio Nicolás Navarro",
+        "url": "https://tohzzicklao.github.io/"
+      },
+      "publisher": {
+        "@id": "https://tohzzicklao.github.io/#person"
+      },
+      "isPartOf": {
+        "@id": "https://tohzzicklao.github.io/blog/index.html#blog"
+      },
+      "citation": [
+        "https://www.info.gov.hk/gia/general/202406/26/P2024062600192.htm",
+        "https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk",
+        "https://incidentdatabase.ai/reports/3630",
+        "https://www.dezeen.com/2024/05/17/arup-victim-deepfake-video-scam/",
+        "https://arxiv.org/abs/2301.02111",
+        "https://hongkongfp.com/2024/02/05/multinational-loses-hk200-million-to-deepfake-video-conference-scam-hong-kong-police-say/",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10395974/",
+        "https://arxiv.org/abs/2410.03791",
+        "https://arxiv.org/abs/2202.12233",
+        "https://arxiv.org/abs/2203.16263",
+        "https://arxiv.org/abs/2505.14862",
+        "https://arxiv.org/abs/2503.02857",
+        "https://arxiv.org/abs/2601.03944",
+        "https://fortune.com/2024/07/27/ferrari-deepfake-attempt-scammer-security-question-ceo-benedetto-vigna-cybersecurity-ai/",
+        "https://arxiv.org/abs/2210.06186",
+        "https://www.ic3.gov/PSA/2024/PSA241203"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tohzzicklao.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tohzzicklao.github.io/blog/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The Meeting Where Everyone Was Fake",
+          "item": "https://tohzzicklao.github.io/blog/arup-deepfake-meeting.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <header class="top"><div class="w">
+        <nav class="nav">
+            <a href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg></a>
+            <div>
+                <a href="../index.html#experience">Experience</a>
+                <a href="../index.html#education">Education</a>
+                <a href="../index.html#research">Research</a>
+                <a href="../index.html#projects">Personal projects</a>
+                <a href="index.html">Blog</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+        <div class="head">
+            <h1>The meeting where everyone was fake</h1>
+            <p class="meta">Deep dive, <time datetime="2026-12-28">December 28, 2026</time>, by <a class="nb" rel="author" href="../index.html">José Antonio Nicolás Navarro</a></p>
+        </div>
+    </div></header>
+
+    <main>
+        <article class="wrap">
+            <div class="leads">
+                <p class="lead">
+                    In January 2024, an employee at the Hong Kong office of Arup, the engineering firm behind the Sydney Opera
+                    House, joined a video call with the company's chief financial officer and several colleagues. Everyone looked
+                    right. Everyone sounded right. Over the following week, the employee sent out about 25 million dollars.
+                </p>
+                <p class="lead">
+                    Nobody on that call was real, which is the part everyone remembers. The part I find more interesting is in a
+                    written answer the Hong Kong government gave five months later: <strong>nobody on that call was even
+                    there</strong>. It was a recording.
+                </p>
+            </div>
+
+            <div class="callout">
+                <strong>Before anyone gets ideas:</strong> this is an educational analysis. Everything in it comes from information
+                already publicly available (police statements, press coverage and academic papers), all linked in the sources at the
+                bottom. I work on deepfake detection, so I'm not a neutral observer, but nothing here describes my employer's
+                systems or cases, and I have no inside knowledge of what happened at Arup. No tools, no recipes. The defence, as
+                you'll see, costs nothing anyway.
+            </div>
+
+            <section class="prose">
+                <h2 id="a-message-that-looked-like-phishing"><span>01</span>A message that looked like phishing</h2>
+                <p>
+                    It started with an email. It claimed to come from the CFO at the UK head office and talked about a confidential
+                    transaction.<sup class="cite"><a href="#src-1">1</a></sup> According to the police, the employee suspected it was
+                    phishing.<sup class="cite"><a href="#src-2">2</a></sup>
+                </p>
+                <p>
+                    Stop there for a second, because this detail tends to get lost. The human part <strong>worked</strong>. A
+                    strange email about a secret payment arrived, and a human being looked at it and thought: this smells. That's the
+                    slide. That's exactly what we ask people to do.
+                </p>
+                <p>
+                    Then came the invitation to a group video call, and the doubts went away. Of course they did. The other people in
+                    the meeting looked and sounded like colleagues the employee recognised.<sup class="cite"><a href="#src-2">2</a></sup>
+                    For the whole history of video calls, seeing someone's face move while their voice came out of it had been
+                    excellent evidence that they were there. The employee did what a careful person does with a suspicious message:
+                    looked for a second, stronger signal. The attackers had prepared that one too.
+                </p>
+                <p>
+                    The result was 15 transfers to five local bank accounts, for a total of 200 million Hong Kong dollars. It took
+                    about a week, and it came apart when the employee checked with head office.<sup class="cite"><a href="#src-3">3</a></sup>
+                    In May, Arup confirmed it was the company in the story, and that "fake voices and images were
+                    used".<sup class="cite"><a href="#src-4">4</a></sup>
+                </p>
+            </section>
+
+            <section class="prose">
+                <h2 id="the-call-that-wasnt-a-call"><span>02</span>The call that wasn't a call</h2>
+                <p>
+                    Most retellings imagine a room full of criminals wearing digital masks, improvising live as the finance
+                    department. It's a great image. It's also not what the police described.
+                </p>
+                <p>
+                    According to the government's answer, investigators believe the meeting was <strong>pre-recorded</strong>, generated
+                    from public video clips and voice recordings of the impersonated officer that had been downloaded from the internet.
+                    "Since the meeting was pre-recorded, there was actually no interaction between the informant and the
+                    fraudster." Once the instructions had been given, the meeting ended "under some pretext", and the rest of the
+                    orders arrived by instant message.<sup class="cite"><a href="#src-1">1</a></sup>
+                </p>
+                <p>
+                    My favourite detail, if that's the word, comes from the first police briefing: during the meeting, the employee was
+                    asked to introduce themselves.<sup class="cite"><a href="#src-3">3</a></sup> Think about what that means. Somebody
+                    wrote a script for a video with a pause in it, for an answer <strong>nobody was going to hear</strong>.
+                </p>
+
+                <figure class="fig">
+                    <div class="fig-scroll"><svg viewBox="0 0 600 356" role="img" aria-label="Sequence of the fraud: the attacker sends an email, plays a pre-recorded meeting and sends chat instructions to the employee, who makes 15 transfers. Only at the end does the employee contact the real head office, and the fraud is discovered."><defs><marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker><marker id="arr1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head hot"/></marker></defs><rect class="d-box hot" x="20" y="12" width="160" height="36" rx="8"/><text class="d-t" x="100" y="35" text-anchor="middle">Attacker</text><line class="d-life" x1="100" y1="48" x2="100" y2="336"/><rect class="d-box" x="220" y="12" width="160" height="36" rx="8"/><text class="d-t" x="300" y="35" text-anchor="middle">Employee</text><line class="d-life" x1="300" y1="48" x2="300" y2="336"/><rect class="d-box hw" x="420" y="12" width="160" height="36" rx="8"/><text class="d-t" x="500" y="35" text-anchor="middle">Real head office</text><line class="d-life" x1="500" y1="48" x2="500" y2="336"/><line class="d-arrow hot" x1="100" y1="92" x2="296" y2="92" marker-end="url(#arr1h)"/><text class="d-l" x="200" y="84" text-anchor="middle">1. email from "the CFO"</text><line class="d-arrow hot" x1="100" y1="142" x2="296" y2="142" marker-end="url(#arr1h)"/><text class="d-l" x="200" y="134" text-anchor="middle">2. recorded "meeting"</text><line class="d-arrow hot" x1="100" y1="192" x2="296" y2="192" marker-end="url(#arr1h)"/><text class="d-l" x="200" y="184" text-anchor="middle">3. orders by chat</text><line class="d-arrow" x1="300" y1="242" x2="104" y2="242" marker-end="url(#arr1)"/><text class="d-l" x="200" y="234" text-anchor="middle">4. 15 transfers</text><line class="d-arrow" x1="300" y1="302" x2="496" y2="302" marker-end="url(#arr1)"/><text class="d-l" x="400" y="294" text-anchor="middle">5. "about that payment..."</text></svg></div>
+                    <figcaption>Fig. 1. Three channels, one sender. The first message to leave the attacker's world is also the one that ends the fraud.</figcaption>
+                </figure>
+
+                <p>
+                    So this wasn't really a deepfake <em>call</em>. It was a deepfake <em>film</em>, screened for an audience of one,
+                    with a meeting window for a frame. And that changes the lesson completely. Against a live impostor, you need to be
+                    observant. Against a recording, you need to say literally anything that requires an answer.
+                </p>
+            </section>
+
+            <section class="prose">
+                <h2 id="three-seconds-of-you"><span>03</span>Three seconds of you</h2>
+                <p>
+                    How hard is it to borrow a voice? In January 2023, a year before the Arup case, Microsoft researchers published
+                    <strong>VALL-E</strong>. Older systems needed a good amount of clean audio from the person they were imitating.
+                    VALL-E was trained on 60,000 hours of English speech, and could then imitate someone it had never heard from a
+                    <strong>three-second recording</strong>.<sup class="cite"><a href="#src-5">5</a></sup>
+                </p>
+                <p>
+                    The trick is a change of perspective. A neural audio codec (a network that compresses sound, like a very smart
+                    MP3) turns speech into a sequence of discrete tokens. Once speech is a sequence of tokens, generating it looks
+                    a lot like what a language model does with text: given what came before, predict what comes next. Your three
+                    seconds are the prompt. The model simply continues in your voice, and the authors found that it could keep the
+                    emotion and even the acoustics of the room in the sample.<sup class="cite"><a href="#src-5">5</a></sup>
+                </p>
+                <p>
+                    Now consider who gets impersonated. CFOs give keynotes. They present results, sit on panels and record cheerful
+                    videos about company values. According to the police, the material in this case came from YouTube.<sup class="cite"><a href="#src-6">6</a></sup>
+                    The people with the authority to move money are precisely the ones who have published hours of training data
+                    about themselves, in good quality and with subtitles.
+                </p>
+            </section>
+
+            <section class="prose">
+                <h2 id="you-wont-hear-it"><span>04</span>You won't hear it</h2>
+                <p>
+                    The usual advice is to listen carefully. Researchers at University College London tested how well that goes. They
+                    played real and synthetic speech to 529 people, who knew that some of it was fake and had nothing else to do but
+                    find it. They caught 73% of the fakes. They also flagged about a third of the <strong>real</strong> recordings.
+                    Letting people hear examples of deepfakes first helped only slightly.<sup class="cite"><a href="#src-7">7</a></sup>
+                </p>
+                <p>
+                    That study used what is now an old system. In a more recent one, by Sarah Barrington, Emily Cooper and Hany Farid,
+                    people identified AI voices as AI only about 60% of the time, where flipping a coin gets you 50. And when they
+                    compared a cloned voice with the original, they thought it was the same person about 80% of the
+                    time.<sup class="cite"><a href="#src-8">8</a></sup>
+                </p>
+                <p>
+                    Those are people in a quiet experiment, with their full attention on one question. Now add a bad connection, a
+                    second language, a boss in a hurry and an instruction not to tell anyone. "Trust your ears" isn't a security
+                    control. It's a way of deciding in advance whose fault it will be.
+                </p>
+            </section>
+
+            <section class="prose">
+                <h2 id="fine-let-a-machine-listen"><span>05</span>Fine, let a machine listen</h2>
+                <p>
+                    Machines can hear things we can't. A synthetic voice may sound perfect and still carry small traces of how it
+                    was made: odd patterns in the high frequencies, phases that don't quite line up, a texture left by the component
+                    that turned numbers back into sound. Modern detectors usually start from a large model trained on huge amounts of
+                    ordinary speech, and then learn to tell the real from the generated. In 2022, that recipe gave the lowest error
+                    rates reported until then on the field's reference benchmark.<sup class="cite"><a href="#src-9">9</a></sup>
+                </p>
+                <p>
+                    Results are usually given as <strong>EER</strong>, the equal error rate: the point where the detector misses as
+                    many fakes as it falsely accuses real people. Lower is better, 50% is a coin, and in the lab the numbers can look
+                    wonderful.
+                </p>
+                <p>
+                    Then you take the detector outside. In 2022, Nicolas Müller and colleagues collected 38 hours of audio of
+                    celebrities and politicians from the internet, part real and part fake, and tested the models everyone was citing.
+                    The best ones had reached an error of around 1% on the benchmark. On the internet recordings, the best result was
+                    around <strong>33%</strong>, and many models did no better than guessing.<sup class="cite"><a href="#src-10">10</a></sup>
+                </p>
+                <p>
+                    It doesn't even take a new kind of fake. In 2025, Müller and another group of colleagues played known deepfakes through
+                    a loudspeaker and recorded them again with a microphone. Same fakes, same detector. The error of the best model
+                    went from 4.7% to 18.2%, and retraining it with simulated room acoustics only brought it down to
+                    11%.<sup class="cite"><a href="#src-11">11</a></sup> One of the more advanced attacks on artificial intelligence
+                    turns out to be a speaker.
+                </p>
+
+                <figure class="fig">
+                    <div class="fig-scroll"><svg viewBox="0 0 600 262" role="img" aria-label="Bar chart of equal error rates. Best models of the 2022 study: about 1 percent on the benchmark, about 33 percent on internet recordings. Best model of the 2025 study: 4.7 percent on original audio, 18.2 percent after replay through a loudspeaker, 11 percent after replay with retraining."><text class="d-h" x="20" y="24">MÜLLER ET AL., 2022</text><text class="d-s" x="20" y="54">Benchmark</text><rect class="d-bar" x="210" y="42" width="10" height="16"/><text class="d-s" x="228" y="54">about 1%</text><text class="d-s" x="20" y="84">Audio from the internet</text><rect class="d-bar n" x="210" y="72" width="330" height="16"/><text class="d-s" x="548" y="84">33%</text><text class="d-h" x="20" y="134">REPLAY STUDY, 2025</text><text class="d-s" x="20" y="164">Original deepfakes</text><rect class="d-bar" x="210" y="152" width="47" height="16"/><text class="d-s" x="265" y="164">4.7%</text><text class="d-s" x="20" y="194">Played and re-recorded</text><rect class="d-bar n" x="210" y="182" width="182" height="16"/><text class="d-s" x="400" y="194">18.2%</text><text class="d-s" x="20" y="224">Same, after retraining</text><rect class="d-bar n" x="210" y="212" width="110" height="16"/><text class="d-s" x="328" y="224">11%</text><line class="d-axis" x1="210" y1="34" x2="210" y2="238"/></svg></div>
+                    <figcaption>Fig. 2. Equal error rate of the best models in each study; lower is better. The two studies use different models and data, so compare within each group, not between them.</figcaption>
+                </figure>
+
+                <p>
+                    The pattern keeps repeating. When a group of researchers collected deepfakes that really circulated in 2024, the
+                    performance of open-source detectors fell by about half, for audio and for video. Commercial ones did better, though still
+                    not as well as human forensic analysts.<sup class="cite"><a href="#src-12">12</a></sup> And in ASVspoof 5, the
+                    field's big shared challenge, many of the systems from its 53 teams did well until neural compression or a
+                    deliberate attack got involved.<sup class="cite"><a href="#src-13">13</a></sup>
+                </p>
+                <p>
+                    This is awkward for calls in particular. Call software compresses the voice, removes the noise, fills in the
+                    packets that got lost and evens out the volume. All of that is done to real voices too. By the time audio reaches a
+                    detector, the honest signal has been processed by several algorithms, and the subtle traces of the dishonest one
+                    may have been cleaned up along the way, free of charge.
+                </p>
+            </section>
+
+            <section class="prose">
+                <h2 id="one-call-in-ten-thousand"><span>06</span>One call in ten thousand</h2>
+                <p>
+                    Suppose all of that gets solved, and somebody hands you a detector with a 1% error rate on real calls. That would
+                    be an extraordinary piece of engineering. Let's put it in a company.
+                </p>
+                <p>
+                    Say the company has 10,000 calls a month, and one of them is an attack. The numbers are mine and
+                    made up, but the arithmetic isn't:
+                </p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>10,000 calls</th><th>Alarm</th><th>No alarm</th></tr></thead>
+                        <tbody>
+                            <tr><td>1 fake</td><td>Almost certainly caught</td><td>A 1% chance of missing it</td></tr>
+                            <tr><td>9,999 real</td><td><strong>About 100 false alarms</strong></td><td>About 9,899</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>
+                    A hundred and one alarms, one of them real. This is the <strong>base rate</strong> problem: when what you're
+                    looking for is rare, even an excellent detector spends most of its life being wrong out loud. By the third week,
+                    people have learned to close the warning without reading it. By the fourth, the attacker calls.
+                </p>
+                <p>
+                    That doesn't make detectors useless. It means a detector's answer is a reason to <em>check</em>, not a verdict.
+                    A warning that says "this is a deepfake" will be wrong too often to be believed. One that says "before you move
+                    any money, confirm this another way" can be wrong a hundred times a month and cost a hundred short phone calls.
+                </p>
+            </section>
+
+            <section class="prose">
+                <h2 id="what-was-that-book-you-recommended"><span>07</span>What was that book you recommended?</h2>
+                <p>
+                    In July 2024, six months after Arup, a Ferrari executive started getting WhatsApp messages from the CEO, Benedetto
+                    Vigna. There was a big acquisition coming, and utmost discretion was required. Then came a phone call. This time it
+                    was live, and the voice was convincing, southern Italian accent included.<sup class="cite"><a href="#src-14">14</a></sup>
+                </p>
+                <p>
+                    Something felt off. So the executive apologised, said he needed to identify him, and asked for the title of the book
+                    Vigna had recommended a few days earlier. The call ended.<sup class="cite"><a href="#src-14">14</a></sup>
+                </p>
+                <p class="quote">
+                    "Sorry, Benedetto, but I need to identify you."
+                    <span>A Ferrari executive, as reported by Bloomberg</span>
+                </p>
+                <p>
+                    No spectral analysis, no neural network. The book, for the record, was <em>Decalogue of Complexity</em>. What the
+                    question did was move the conversation from what the attacker had copied, a voice, to what the attacker
+                    didn't have: <strong>a shared past</strong>. Cryptographers have been doing this for decades. They call it
+                    challenge-response: don't ask who someone is, ask for something only that person can answer, and make it different
+                    every time.
+                </p>
+                <p>
+                    There's a visual version as well. A system called GOTCHA, from 2022, asks the other person on a video call to do
+                    things live face-swapping handles badly, like covering part of the face or moving the head in a certain way. Fakes got visibly worse, though neither people nor the automatic score caught them all.<sup class="cite"><a href="#src-15">15</a></sup>
+                    The Hong Kong police give similar advice: ask the person to turn their head, and ask them things.<sup class="cite"><a href="#src-1">1</a></sup>
+                    I'd put more faith in the second half. Rendering a hand in front of a face is an engineering problem, and engineering
+                    problems get solved. Not having been at last Tuesday's lunch is harder to patch.
+                </p>
+                <p>
+                    Any of these would have ended the Arup meeting in seconds. A recording can't turn its head on request. It can't
+                    tell you about lunch. It can only wait for you to finish introducing yourself.
+                </p>
+            </section>
+
+            <section class="prose">
+                <h2 id="what-defenders-should-take-from-this"><span>08</span>What defenders should take from this</h2>
+                <p>
+                    First, <strong>the channel that brings the request can't be the one that confirms it</strong>. Email, meeting and
+                    chat felt like three independent confirmations. They were one attacker with three windows open. What
+                    broke the fraud was the first contact with someone the attacker hadn't chosen. Hang up, find the number yourself,
+                    call back. The FBI recommends exactly that, along with agreeing on a secret word with your
+                    family.<sup class="cite"><a href="#src-16">16</a></sup> It's the least glamorous control in this
+                    article, and the only one that doesn't care how good the fake is.
+                </p>
+                <p>
+                    Second, <strong>make it a rule, not a judgement</strong>. If payments above a certain amount always need a second
+                    person and a call back, nobody has to accuse the CFO of being a hologram. "Sorry, it's the procedure" is an easy
+                    sentence. "Sorry, I don't think you're real" is not, and attackers count on that.
+                </p>
+                <p>
+                    Third, <strong>secrecy is the signal</strong>. Arup's was a confidential transaction. Ferrari's needed utmost
+                    discretion. The faces and the voices keep getting better, but the story hardly changes: it's urgent, it's big, and
+                    you can't tell anyone. Of course you can't. Telling someone is what breaks it.
+                </p>
+                <p>
+                    And detectors? I build them, so take this with the appropriate amount of salt: they're worth having. They work
+                    when people are tired, they can look at every call, and they can give the nudge at the right moment. But they belong next
+                    to the procedure, not in place of it.
+                </p>
+            </section>
+
+            <p class="outro">
+                We tend to tell this story as one about technology so good that nobody could have known. I don't think it is. The
+                fake was good enough to be watched, and nowhere near good enough to be spoken to. For all the machine learning
+                involved, what stood between Arup and its 25 million dollars was a question. Any question. The recording didn't have
+                an answer, because nobody had expected one.
+            </p>
+
+            <section class="sources">
+                <h2 id="sources">Sources</h2>
+                <ol>
+                    <li id="src-1"><a href="https://www.info.gov.hk/gia/general/202406/26/P2024062600192.htm" target="_blank" rel="noopener">LCQ9: Combating frauds involving deepfake</a>, Hong Kong Government, June 2024. The pre-recorded meeting, the instant messages and the police's advice.</li>
+                    <li id="src-2"><a href="https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk" target="_blank" rel="noopener">Finance worker pays out $25 million after video call with deepfake 'chief financial officer'</a>, CNN. The initial suspicion and the colleagues on the call.</li>
+                    <li id="src-3"><a href="https://incidentdatabase.ai/reports/3630" target="_blank" rel="noopener">Report 3630</a>, AI Incident Database (WION, citing the South China Morning Post). The self-introduction, the 15 transfers and the week it took.</li>
+                    <li id="src-4"><a href="https://www.dezeen.com/2024/05/17/arup-victim-deepfake-video-scam/" target="_blank" rel="noopener">Arup victim of multimillion-dollar deepfake video scam in Hong Kong</a>, Dezeen. Arup's confirmation, originally to the Financial Times.</li>
+                    <li id="src-5"><a href="https://arxiv.org/abs/2301.02111" target="_blank" rel="noopener">Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers</a>, Wang et al., 2023. VALL-E.</li>
+                    <li id="src-6"><a href="https://hongkongfp.com/2024/02/05/multinational-loses-hk200-million-to-deepfake-video-conference-scam-hong-kong-police-say/" target="_blank" rel="noopener">Multinational loses HK$200 million to deepfake video conference scam</a>, Hong Kong Free Press / AFP. The YouTube material.</li>
+                    <li id="src-7"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10395974/" target="_blank" rel="noopener">Warning: Humans cannot reliably detect speech deepfakes</a>, Mai et al., PLOS ONE, 2023.</li>
+                    <li id="src-8"><a href="https://arxiv.org/abs/2410.03791" target="_blank" rel="noopener">People are poorly equipped to detect AI-powered voice clones</a>, Barrington, Cooper and Farid, 2024.</li>
+                    <li id="src-9"><a href="https://arxiv.org/abs/2202.12233" target="_blank" rel="noopener">Automatic speaker verification spoofing and deepfake detection using wav2vec 2.0 and data augmentation</a>, Tak et al., 2022.</li>
+                    <li id="src-10"><a href="https://arxiv.org/abs/2203.16263" target="_blank" rel="noopener">Does Audio Deepfake Detection Generalize?</a>, Müller et al., Interspeech 2022.</li>
+                    <li id="src-11"><a href="https://arxiv.org/abs/2505.14862" target="_blank" rel="noopener">Replay Attacks Against Audio Deepfake Detection</a>, Müller et al., Interspeech 2025.</li>
+                    <li id="src-12"><a href="https://arxiv.org/abs/2503.02857" target="_blank" rel="noopener">Deepfake-Eval-2024</a>, Chandra et al., 2025. Deepfakes that circulated in 2024; "performance" here is AUC.</li>
+                    <li id="src-13"><a href="https://arxiv.org/abs/2601.03944" target="_blank" rel="noopener">ASVspoof 5: Evaluation of Spoofing, Deepfake, and Adversarial Attack Detection Using Crowdsourced Speech</a>, Wang et al., 2026.</li>
+                    <li id="src-14"><a href="https://fortune.com/2024/07/27/ferrari-deepfake-attempt-scammer-security-question-ceo-benedetto-vigna-cybersecurity-ai/" target="_blank" rel="noopener">Ferrari exec foils deepfake plot by asking a question only the CEO could answer</a>, Bloomberg via Fortune.</li>
+                    <li id="src-15"><a href="https://arxiv.org/abs/2210.06186" target="_blank" rel="noopener">GOTCHA: Real-Time Video Deepfake Detection via Challenge-Response</a>, Mittal, Hegde and Memon, IEEE Euro S&amp;P 2024.</li>
+                    <li id="src-16"><a href="https://www.ic3.gov/PSA/2024/PSA241203" target="_blank" rel="noopener">Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud</a>, FBI, December 2024.</li>
+                </ol>
+            </section>
+        </article>
+    </main>
+
+    <aside class="w next">
+<h2>Keep reading</h2>
+<ul class="posts">
+<li><a href="xz-utils-backdoor.html"><h3>Half a Second Too Slow: the xz-utils Backdoor</h3><p>How a two-year social engineering campaign against a lone maintainer nearly backdoored SSH across Linux, how the payload hid in plain sight, and the half-second delay that exposed it.</p></a></li>
+<li><a href="denuvo-hypervisor-bypass.html"><h3>Lying from Ring -1: the Denuvo Hypervisor Bypass</h3><p>An educational look at how hypervisor-based bypasses defeat Denuvo without touching its code, what they cost users, and what they teach about trusting the client.</p></a></li>
+</ul>
+</aside>
+
+<footer id="contact"><div class="w"><strong>Working on AI or cybersecurity? I'm happy to talk.</strong><span><a href="https://www.linkedin.com/in/jos%C3%A9-antonio-nicol%C3%A1s-navarro-892b541b5/">LinkedIn</a><a href="https://github.com/Tohzzicklao">GitHub</a></span></div></footer>
+
+</body>
+</html>

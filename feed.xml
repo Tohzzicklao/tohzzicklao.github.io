@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://tohzzicklao.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>The Meeting Where Everyone Was Fake</title>
+      <link>https://tohzzicklao.github.io/blog/arup-deepfake-meeting.html</link>
+      <guid>https://tohzzicklao.github.io/blog/arup-deepfake-meeting.html</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <description>How the Arup deepfake scam worked: a pre-recorded video call, cloned voices, why detectors struggle outside the lab, and the question that would have ended it.</description>
+    </item>
+    <item>
       <title>Security Checklist for Vibecoded Apps</title>
       <link>https://tohzzicklao.github.io/blog/vibecoded-security-checklist.html</link>
       <guid>https://tohzzicklao.github.io/blog/vibecoded-security-checklist.html</guid>
