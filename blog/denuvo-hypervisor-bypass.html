@@ -8,38 +8,112 @@
     <meta property="og:description" content="An educational look at the hypervisor-based Denuvo bypass.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tohzzicklao.github.io/blog/denuvo-hypervisor-bypass.html">
-    <meta name="theme-color" content="#2142c7">
+    <meta name="theme-color" content="#1f2124">
     <link rel="canonical" href="https://tohzzicklao.github.io/blog/denuvo-hypervisor-bypass.html">
-    <title>The Denuvo Hypervisor Bypass | José Antonio Nicolás</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff8674'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
+    <meta property="og:site_name" content="José Antonio Nicolás Navarro">
+    <meta property="og:image" content="https://tohzzicklao.github.io/img/og/denuvo-hypervisor-bypass.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lying from Ring -1: the Denuvo Hypervisor Bypass">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="author" content="José Antonio Nicolás Navarro">
+    <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+    <meta property="article:published_time" content="2026-10-02">
+    <meta property="article:author" content="https://tohzzicklao.github.io/">
+    <link rel="alternate" type="application/rss+xml" title="Blog | José Antonio Nicolás Navarro" href="../feed.xml">
+    <title>Denuvo Hypervisor Bypass Explained: Lying from Ring -1</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2393c5ee'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://tohzzicklao.github.io/blog/denuvo-hypervisor-bypass.html#article",
+      "headline": "Lying from Ring -1: the Denuvo Hypervisor Bypass",
+      "description": "An educational look at the hypervisor-based Denuvo bypass: how it works conceptually, what it costs users, and what it teaches about trusting the client.",
+      "url": "https://tohzzicklao.github.io/blog/denuvo-hypervisor-bypass.html",
+      "mainEntityOfPage": "https://tohzzicklao.github.io/blog/denuvo-hypervisor-bypass.html",
+      "image": "https://tohzzicklao.github.io/img/og/denuvo-hypervisor-bypass.png",
+      "datePublished": "2026-10-02",
+      "inLanguage": "en",
+      "wordCount": 2898,
+      "author": {
+        "@type": "Person",
+        "@id": "https://tohzzicklao.github.io/#person",
+        "name": "José Antonio Nicolás Navarro",
+        "url": "https://tohzzicklao.github.io/"
+      },
+      "publisher": {
+        "@id": "https://tohzzicklao.github.io/#person"
+      },
+      "isPartOf": {
+        "@id": "https://tohzzicklao.github.io/blog/index.html#blog"
+      },
+      "citation": [
+        "https://en.wikipedia.org/wiki/Denuvo",
+        "https://www.thefpsreview.com/2026/04/03/denuvo-has-been-broken-hypervisor-bypasses-enable-day-zero-cracks-irdeto-promises-a-fix/",
+        "https://www.pcworld.com/article/3104672/cracking-denuvo-games-in-windows-just-got-easier-and-insanely-dangerous.html",
+        "https://www.xda-developers.com/linux-gamers-didnt-do-wrong-pay-windows-piracy/",
+        "https://crackrelease.com/denuvo-hypervisor-bypass-reaches-linux/",
+        "https://en.gamegpu.com/news/igry/igry-s-zashchitoj-denuvo-teper-rabotayut-na-linux-blagodarya-denuvowo",
+        "https://old-list-archives.xen.org/archives/html/xen-devel/2009-03/msg00240.html",
+        "https://static.usenix.org/events/woot09/tech/full_papers/paleari.pdf",
+        "https://lists.openwall.net/bugtraq/2007/03/03/8",
+        "https://robert.ocallahan.org/2017/09/rr-trace-portability.html",
+        "https://en.wikipedia.org/wiki/Blue_Pill_(software)",
+        "https://connorjaydunn.github.io/blog/posts/denuvo-analysis/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tohzzicklao.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tohzzicklao.github.io/blog/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lying from Ring -1: the Denuvo Hypervisor Bypass",
+          "item": "https://tohzzicklao.github.io/blog/denuvo-hypervisor-bypass.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body>
-
-    <header class="cover c-ring">
-        <div class="page">
+    <header class="top"><div class="w">
         <nav class="nav">
-            <a href="../index.html">José Antonio Nicolás</a>
+            <a href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg></a>
             <div>
-                <a href="index.html">Blog</a>
-                <a href="../index.html#projects">Projects</a>
                 <a href="../index.html#experience">Experience</a>
+                <a href="../index.html#education">Education</a>
                 <a href="../index.html#research">Research</a>
-                <a href="../index.html#contact">Contact</a>
+                <a href="../index.html#projects">Personal projects</a>
+                <a href="index.html">Blog</a>
+                <a href="#contact">Contact</a>
             </div>
         </nav>
-        <div class="cover-in">
-            <div>
-                <h1>Lying from Ring -1: the Denuvo Hypervisor Bypass</h1>
-                <p class="meta">Deep dive, October 2, 2026</p>
-            </div>
-            <img src="covers/denuvo-hypervisor-bypass.svg" alt="" width="400" height="400">
+        <div class="head">
+            <h1>Lying from Ring -1: the Denuvo Hypervisor Bypass</h1>
+            <p class="meta">Deep dive, <time datetime="2026-10-02">October 2, 2026</time>, by <a class="nb" rel="author" href="../index.html">José Antonio Nicolás Navarro</a></p>
         </div>
-        </div>
-    </header>
+    </div></header>
 
     <main>
         <article class="wrap">
@@ -65,7 +139,7 @@
             </div>
 
             <section class="prose">
-                <h2><span>01</span>Denuvo in thirty seconds</h2>
+                <h2 id="denuvo-in-thirty-seconds"><span>01</span>Denuvo in thirty seconds</h2>
                 <p>
                     Denuvo Anti-Tamper, owned by Irdeto, is not the kind of DRM that checks your license once and goes back to
                     sleep. It gets woven into the game binary itself: chunks of code are transformed and virtualized (translated into
@@ -86,7 +160,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>02</span>A hypervisor, briefly</h2>
+                <h2 id="a-hypervisor-briefly"><span>02</span>A hypervisor, briefly</h2>
                 <p>
                     Modern CPUs run code at different privilege levels, called rings. Your applications live in <strong>Ring 3</strong>,
                     the least trusted: they can't touch the hardware or other programs' memory directly, and have to ask the operating
@@ -111,7 +185,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>03</span>Don't pick the lock, move the house</h2>
+                <h2 id="dont-pick-the-lock-move-the-house"><span>03</span>Don't pick the lock, move the house</h2>
                 <p>
                     The best-known name here is <strong>DenuvOwO</strong> (yes, really), a cracker who published their hypervisor
                     as open source. According to XDA Developers, instead of patching the game, the approach slides a thin custom hypervisor underneath an
@@ -143,7 +217,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>04</span>What exactly is being lied about</h2>
+                <h2 id="what-exactly-is-being-lied-about"><span>04</span>What exactly is being lied about</h2>
                 <p>
                     According to XDA Developers' analysis, the full stack touches every privilege level of the machine. At the bottom,
                     an optional boot-time component switches off PatchGuard (Windows' watchdog, which crashes the system if someone
@@ -202,7 +276,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>05</span>Meanwhile, on Linux</h2>
+                <h2 id="meanwhile-on-linux"><span>05</span>Meanwhile, on Linux</h2>
                 <p>
                     According to Wikipedia and crackrelease.com, in mid-2026 a developer going by LinUwUx (the naming convention in this scene is, let's say, consistent)
                     ported the approach to Linux, using DenuvOwO's open-source hypervisor as a reference.<sup class="cite"><a href="#src-1">1</a>,<a href="#src-5">5</a></sup> GameGPU reports a claim of
@@ -256,7 +330,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>06</span>The bill, please</h2>
+                <h2 id="the-bill-please"><span>06</span>The bill, please</h2>
                 <p>
                     On Windows, none of this is free. As The FPS Review reported, to load a homemade hypervisor under the kernel, you have to switch off
                     <strong>Secure Boot</strong>, <strong>Virtualization-Based Security</strong> and friends: the exact features
@@ -279,7 +353,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>07</span>The arms race</h2>
+                <h2 id="the-arms-race"><span>07</span>The arms race</h2>
                 <p>
                     Irdeto's public response, to TorrentFreak, was that it's "already working on updated security versions for
                     games impacted by hypervisor bypasses" and that performance won't suffer.<sup class="cite"><a href="#src-2">2</a></sup> It also reportedly said the fix won't
@@ -300,7 +374,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>08</span>What defenders should take from this</h2>
+                <h2 id="what-defenders-should-take-from-this"><span>08</span>What defenders should take from this</h2>
                 <p>
                     The obvious lesson is the oldest one in the book: <strong>the client is not yours</strong>. Any check that runs
                     on hardware the attacker controls can eventually be fed false inputs. Anti-tamper buys time; it doesn't buy
@@ -327,7 +401,7 @@
             </p>
 
             <section class="sources">
-                <h2>Sources</h2>
+                <h2 id="sources">Sources</h2>
                 <ol>
                     <li id="src-1"><a href="https://en.wikipedia.org/wiki/Denuvo" target="_blank" rel="noopener">Denuvo</a>, Wikipedia. How activation and fingerprinting work, 2026 timeline, Linux port, DMCA lawsuit.</li>
                     <li id="src-2"><a href="https://www.thefpsreview.com/2026/04/03/denuvo-has-been-broken-hypervisor-bypasses-enable-day-zero-cracks-irdeto-promises-a-fix/" target="_blank" rel="noopener">Denuvo Has Been Broken: Hypervisor Bypasses Enable Day-Zero Cracks, Irdeto Promises a Fix</a>, The FPS Review, April 2026. Irdeto's statement to TorrentFreak, required Windows protections.</li>
@@ -346,12 +420,15 @@
         </article>
     </main>
 
-    <footer>
-        <div class="page">
-            <span>© 2026 José Antonio Nicolás Navarro</span>
-            <a href="index.html">All posts</a>
-        </div>
-    </footer>
+    <aside class="w next">
+<h2>Keep reading</h2>
+<ul class="posts">
+<li><a href="how-denuvo-works.html"><h3>Inside Denuvo: How the Most Hated DRM Actually Works</h3><p>A deep dive into Denuvo Anti-Tamper: hardware-bound tokens, stolen constants, a custom VM, integrity tripwires, performance and the economics of buying time.</p></a></li>
+<li><a href="xz-utils-backdoor.html"><h3>Half a Second Too Slow: the xz-utils Backdoor</h3><p>How a two-year social engineering campaign against a lone maintainer nearly backdoored SSH across Linux, how the payload hid in plain sight, and the half-second delay that exposed it.</p></a></li>
+</ul>
+</aside>
+
+<footer id="contact"><div class="w"><strong>Working on AI or cybersecurity? I'm happy to talk.</strong><span><a href="https://www.linkedin.com/in/jos%C3%A9-antonio-nicol%C3%A1s-navarro-892b541b5/">LinkedIn</a><a href="https://github.com/Tohzzicklao">GitHub</a></span></div></footer>
 
 </body>
 </html>

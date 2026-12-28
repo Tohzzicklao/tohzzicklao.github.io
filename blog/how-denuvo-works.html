@@ -3,43 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A deep dive into how Denuvo Anti-Tamper works: hardware-bound tokens, stolen constants, a custom VM, integrity tripwires, performance and the economics of buying time.">
+    <meta name="description" content="How Denuvo Anti-Tamper works: hardware-bound tokens, stolen constants, a custom VM, integrity tripwires, performance and the economics of buying time.">
     <meta property="og:title" content="Inside Denuvo: How the Most Hated DRM Actually Works">
     <meta property="og:description" content="A deep dive into how Denuvo Anti-Tamper works.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tohzzicklao.github.io/blog/how-denuvo-works.html">
-    <meta name="theme-color" content="#0b6148">
+    <meta name="theme-color" content="#1f2124">
     <link rel="canonical" href="https://tohzzicklao.github.io/blog/how-denuvo-works.html">
-    <title>How Denuvo Works | José Antonio Nicolás</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff8674'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
+    <meta property="og:site_name" content="José Antonio Nicolás Navarro">
+    <meta property="og:image" content="https://tohzzicklao.github.io/img/og/how-denuvo-works.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Inside Denuvo: How the Most Hated DRM Actually Works">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="author" content="José Antonio Nicolás Navarro">
+    <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+    <meta property="article:published_time" content="2026-09-10">
+    <meta property="article:author" content="https://tohzzicklao.github.io/">
+    <link rel="alternate" type="application/rss+xml" title="Blog | José Antonio Nicolás Navarro" href="../feed.xml">
+    <title>How Denuvo Works: Inside the Most Hated DRM</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2393c5ee'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://tohzzicklao.github.io/blog/how-denuvo-works.html#article",
+      "headline": "Inside Denuvo: How the Most Hated DRM Actually Works",
+      "description": "How Denuvo Anti-Tamper works: hardware-bound tokens, stolen constants, a custom VM, integrity tripwires, performance and the economics of buying time.",
+      "url": "https://tohzzicklao.github.io/blog/how-denuvo-works.html",
+      "mainEntityOfPage": "https://tohzzicklao.github.io/blog/how-denuvo-works.html",
+      "image": "https://tohzzicklao.github.io/img/og/how-denuvo-works.png",
+      "datePublished": "2026-09-10",
+      "inLanguage": "en",
+      "wordCount": 3183,
+      "author": {
+        "@type": "Person",
+        "@id": "https://tohzzicklao.github.io/#person",
+        "name": "José Antonio Nicolás Navarro",
+        "url": "https://tohzzicklao.github.io/"
+      },
+      "publisher": {
+        "@id": "https://tohzzicklao.github.io/#person"
+      },
+      "isPartOf": {
+        "@id": "https://tohzzicklao.github.io/blog/index.html#blog"
+      },
+      "citation": [
+        "https://en.wikipedia.org/wiki/Denuvo",
+        "https://connorjaydunn.github.io/blog/posts/denuvo-analysis/",
+        "https://momo5502.com/posts/2024-03-31-bypassing-denuvo-in-hogwarts-legacy/",
+        "https://techcrunch.com/2018/01/23/anti-piracy-firm-denuvo-acquired-by-digital-security-outfit-irdeto/",
+        "https://torrentfreak.com/no-more-pirate-games-in-two-years-group-warns-160106/",
+        "https://wccftech.com/tekken-7-denuvo-drm-performance-issues/",
+        "https://www.pcgamer.com/resident-evil-village-drm-denuvo-stuttering/",
+        "https://www.notebookcheck.net/Decoding-Denuvo-s-impact-How-DRM-shields-early-game-revenue-by-up-to-20-percent.901313.0.html",
+        "https://arxiv.org/abs/2209.06335",
+        "https://github.com/DenuvoSoftwareSolutions/SiMBA",
+        "https://eventhubs.com/news/2021/oct/29/tekken-denuvo-remove/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tohzzicklao.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tohzzicklao.github.io/blog/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Inside Denuvo: How the Most Hated DRM Actually Works",
+          "item": "https://tohzzicklao.github.io/blog/how-denuvo-works.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body>
-
-    <header class="cover c-denuvo">
-        <div class="page">
+    <header class="top"><div class="w">
         <nav class="nav">
-            <a href="../index.html">José Antonio Nicolás</a>
+            <a href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg></a>
             <div>
-                <a href="index.html">Blog</a>
-                <a href="../index.html#projects">Projects</a>
                 <a href="../index.html#experience">Experience</a>
+                <a href="../index.html#education">Education</a>
                 <a href="../index.html#research">Research</a>
-                <a href="../index.html#contact">Contact</a>
+                <a href="../index.html#projects">Personal projects</a>
+                <a href="index.html">Blog</a>
+                <a href="#contact">Contact</a>
             </div>
         </nav>
-        <div class="cover-in">
-            <div>
-                <h1>Inside Denuvo: how the most hated DRM actually works</h1>
-                <p class="meta">Deep dive, September 10, 2026</p>
-            </div>
-            <img src="covers/how-denuvo-works.svg" alt="" width="400" height="400">
+        <div class="head">
+            <h1>Inside Denuvo: how the most hated DRM actually works</h1>
+            <p class="meta">Deep dive, <time datetime="2026-09-10">September 10, 2026</time>, by <a class="nb" rel="author" href="../index.html">José Antonio Nicolás Navarro</a></p>
         </div>
-        </div>
-    </header>
+    </div></header>
 
     <main>
         <article class="wrap">
@@ -65,7 +138,7 @@
             </div>
 
             <section class="prose">
-                <h2><span>01</span>Anti-tamper, not DRM</h2>
+                <h2 id="anti-tamper-not-drm"><span>01</span>Anti-tamper, not DRM</h2>
                 <p>
                     First, a distinction that matters. Denuvo Anti-Tamper doesn't decide whether you own a game. Steam (or another
                     store) does that. Denuvo's job is to make it very expensive to rip out or fake the code that asks that question.
@@ -81,7 +154,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>02</span>The license: a token cut to your machine</h2>
+                <h2 id="the-license-a-token-cut-to-your-machine"><span>02</span>The license: a token cut to your machine</h2>
                 <p>
                     According to Maurice Heumann, who reverse engineered the Denuvo build in Hogwarts Legacy (took the compiled game apart to work out what the
                     protection does, without access to its source code), the flow looks like
@@ -108,7 +181,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>03</span>Stolen constants: your PC is the decryption key</h2>
+                <h2 id="stolen-constants-your-pc-is-the-decryption-key"><span>03</span>Stolen constants: your PC is the decryption key</h2>
                 <p>
                     A naive DRM would check the token once and branch: valid, play; invalid, quit. That's one <code>if</code>, and
                     crackers have been flipping single <code>if</code>s since the 1980s. Denuvo doesn't really have that branch.
@@ -147,7 +220,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>04</span>What goes into the fingerprint</h2>
+                <h2 id="what-goes-into-the-fingerprint"><span>04</span>What goes into the fingerprint</h2>
                 <p>
                     Dunn's write-up lists the sources a recent Denuvo build reads.<sup class="cite"><a href="#src-2">2</a></sup> Broadly,
                     they fall into a few groups: what the CPU reports about itself, information requested directly from the Windows
@@ -168,7 +241,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>05</span>The VM, and why reading it hurts</h2>
+                <h2 id="the-vm-and-why-reading-it-hurts"><span>05</span>The VM, and why reading it hurts</h2>
                 <p>
                     In Dunn's description, the functions holding stolen constants don't run as normal x86. They're translated into bytecode for a custom
                     virtual CPU, an instruction set Denuvo invents and no real processor understands, and a small interpreter embedded
@@ -215,7 +288,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>06</span>The tripwires</h2>
+                <h2 id="the-tripwires"><span>06</span>The tripwires</h2>
                 <p>
                     Obfuscation slows you down. Integrity checks punish you for touching anything. Denuvo's are designed so that the
                     usual reverse engineering toolbox breaks itself:
@@ -250,7 +323,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>07</span>So does it kill performance?</h2>
+                <h2 id="so-does-it-kill-performance"><span>07</span>So does it kill performance?</h2>
                 <p>
                     The honest answer is: <strong>it depends on where the checks are placed</strong>, and that's decided during
                     integration, game by game.
@@ -280,7 +353,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>08</span>Twelve years of cat and mouse</h2>
+                <h2 id="twelve-years-of-cat-and-mouse"><span>08</span>Twelve years of cat and mouse</h2>
                 <p>
                     In the early years Denuvo looked close to unbeatable. As Wikipedia and TorrentFreak recount, Chinese group 3DM needed about a month for Dragon Age:
                     Inquisition, and in January 2016 its founder, Bird Sister, wrote after struggling with Just Cause 3 that "in two
@@ -310,7 +383,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>09</span>The economics of buying time</h2>
+                <h2 id="the-economics-of-buying-time"><span>09</span>The economics of buying time</h2>
                 <p>
                     How much is that time worth? The best public attempt to answer it is a study by William Volckmann, which looked at
                     86 Denuvo-protected Steam games released between 2014 and 2022. Since sales figures are mostly private, it used new
@@ -329,7 +402,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>10</span>What defenders can take from it</h2>
+                <h2 id="what-defenders-can-take-from-it"><span>10</span>What defenders can take from it</h2>
                 <p>
                     Whatever you think of DRM, Denuvo is a well-engineered piece of client-side protection, and its design choices
                     generalise. <strong>Don't write checks, write dependencies.</strong> A boolean can be flipped; a constant that only
@@ -353,7 +426,7 @@
             </p>
 
             <section class="sources">
-                <h2>Sources</h2>
+                <h2 id="sources">Sources</h2>
                 <ol>
                     <li id="src-1"><a href="https://en.wikipedia.org/wiki/Denuvo" target="_blank" rel="noopener">Denuvo</a>, Wikipedia. Origins, activation limits, cracking timeline, performance controversies, removals after launch.</li>
                     <li id="src-2"><a href="https://connorjaydunn.github.io/blog/posts/denuvo-analysis/" target="_blank" rel="noopener">Denuvo Analysis</a>, Connor-Jay Dunn, January 2025. Stolen constants, pre-OEP checks, VM design, MBA, fingerprint sources, integrity checks.</li>
@@ -370,12 +443,15 @@
         </article>
     </main>
 
-    <footer>
-        <div class="page">
-            <span>© 2026 José Antonio Nicolás Navarro</span>
-            <a href="index.html">All posts</a>
-        </div>
-    </footer>
+    <aside class="w next">
+<h2>Keep reading</h2>
+<ul class="posts">
+<li><a href="denuvo-hypervisor-bypass.html"><h3>Lying from Ring -1: the Denuvo Hypervisor Bypass</h3><p>An educational look at how hypervisor-based bypasses defeat Denuvo without touching its code, what they cost users, and what they teach about trusting the client.</p></a></li>
+<li><a href="xz-utils-backdoor.html"><h3>Half a Second Too Slow: the xz-utils Backdoor</h3><p>How a two-year social engineering campaign against a lone maintainer nearly backdoored SSH across Linux, how the payload hid in plain sight, and the half-second delay that exposed it.</p></a></li>
+</ul>
+</aside>
+
+<footer id="contact"><div class="w"><strong>Working on AI or cybersecurity? I'm happy to talk.</strong><span><a href="https://www.linkedin.com/in/jos%C3%A9-antonio-nicol%C3%A1s-navarro-892b541b5/">LinkedIn</a><a href="https://github.com/Tohzzicklao">GitHub</a></span></div></footer>
 
 </body>
 </html>

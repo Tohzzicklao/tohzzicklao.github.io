@@ -8,38 +8,98 @@
     <meta property="og:description" content="A practical security checklist for apps built with AI coding assistants.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tohzzicklao.github.io/blog/vibecoded-security-checklist.html">
-    <meta name="theme-color" content="#c5c0f2">
+    <meta name="theme-color" content="#1f2124">
     <link rel="canonical" href="https://tohzzicklao.github.io/blog/vibecoded-security-checklist.html">
-    <title>Security Checklist for Vibecoded Apps | José Antonio Nicolás</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff8674'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
+    <meta property="og:site_name" content="José Antonio Nicolás Navarro">
+    <meta property="og:image" content="https://tohzzicklao.github.io/img/og/vibecoded-security-checklist.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Security Checklist for Vibecoded Apps">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="author" content="José Antonio Nicolás Navarro">
+    <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+    <meta property="article:published_time" content="2026-10-19">
+    <meta property="article:author" content="https://tohzzicklao.github.io/">
+    <link rel="alternate" type="application/rss+xml" title="Blog | José Antonio Nicolás Navarro" href="../feed.xml">
+    <title>Vibe Coding Security Checklist for AI-Built Apps</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2393c5ee'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://tohzzicklao.github.io/blog/vibecoded-security-checklist.html#article",
+      "headline": "Security Checklist for Vibecoded Apps",
+      "description": "A practical security checklist for apps built with AI coding assistants: secrets, auth, input handling, dependencies, LLM features and deployment.",
+      "url": "https://tohzzicklao.github.io/blog/vibecoded-security-checklist.html",
+      "mainEntityOfPage": "https://tohzzicklao.github.io/blog/vibecoded-security-checklist.html",
+      "image": "https://tohzzicklao.github.io/img/og/vibecoded-security-checklist.png",
+      "datePublished": "2026-10-19",
+      "inLanguage": "en",
+      "wordCount": 897,
+      "author": {
+        "@type": "Person",
+        "@id": "https://tohzzicklao.github.io/#person",
+        "name": "José Antonio Nicolás Navarro",
+        "url": "https://tohzzicklao.github.io/"
+      },
+      "publisher": {
+        "@id": "https://tohzzicklao.github.io/#person"
+      },
+      "isPartOf": {
+        "@id": "https://tohzzicklao.github.io/blog/index.html#blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tohzzicklao.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tohzzicklao.github.io/blog/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Security Checklist for Vibecoded Apps",
+          "item": "https://tohzzicklao.github.io/blog/vibecoded-security-checklist.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body>
-
-    <header class="cover c-checklist">
-        <div class="page">
+    <header class="top"><div class="w">
         <nav class="nav">
-            <a href="../index.html">José Antonio Nicolás</a>
+            <a href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg></a>
             <div>
-                <a href="index.html">Blog</a>
-                <a href="../index.html#projects">Projects</a>
                 <a href="../index.html#experience">Experience</a>
+                <a href="../index.html#education">Education</a>
                 <a href="../index.html#research">Research</a>
-                <a href="../index.html#contact">Contact</a>
+                <a href="../index.html#projects">Personal projects</a>
+                <a href="index.html">Blog</a>
+                <a href="#contact">Contact</a>
             </div>
         </nav>
-        <div class="cover-in">
-            <div>
-                <h1>Security Checklist for Vibecoded Apps</h1>
-                <p class="meta">Checklist, October 19, 2026</p>
-            </div>
-            <img src="covers/vibecoded-security-checklist.svg" alt="" width="400" height="400">
+        <div class="head">
+            <h1>Security Checklist for Vibecoded Apps</h1>
+            <p class="meta">Checklist, <time datetime="2026-10-19">October 19, 2026</time>, by <a class="nb" rel="author" href="../index.html">José Antonio Nicolás Navarro</a></p>
         </div>
-        </div>
-    </header>
+    </div></header>
 
     <main>
         <article class="wrap">
@@ -75,7 +135,7 @@
             </div>
 
             <details class="block" open>
-                <summary><h2><span>01</span>Secrets &amp; API keys</h2><span class="count">0/0</span></summary>
+                <summary><h2 id="secrets-api-keys"><span>01</span>Secrets &amp; API keys</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li class="crit"><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">No secrets in the client.<span class="tag">critical</span></span><span class="desc">Everything in the bundle is public, including <code>NEXT_PUBLIC_</code>, <code>VITE_</code>, <code>REACT_APP_</code> and <code>EXPO_PUBLIC_</code> variables. Secret keys (<code>sk_</code>, <code>service_role</code>, DB URLs) live only on the server, never in <code>localStorage</code> or URLs. If the AI "fixes" an undefined variable by adding a public prefix, move the call to the server instead.</span></span></label></li>
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">No secrets in the repo.</span><span class="desc">Keep <code>.env</code> in <code>.gitignore</code> and scan history with <code>gitleaks</code> or <code>trufflehog</code>. A key that was ever committed or shipped must be rotated, not just deleted.</span></span></label></li>
@@ -84,7 +144,7 @@
             </details>
 
             <details class="block" open>
-                <summary><h2><span>02</span>Authentication &amp; authorization</h2><span class="count">0/0</span></summary>
+                <summary><h2 id="authentication-authorization"><span>02</span>Authentication &amp; authorization</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Use a proven auth provider.</span><span class="desc">No hand-rolled password hashing, sessions or JWT validation. Cookies are <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>; reset and magic links are short-lived and single-use; cookie auth gets CSRF protection.</span></span></label></li>
                     <li class="crit"><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Authorization on the server, for every object.<span class="tag">critical</span></span><span class="desc">Every route checks who the user is and whether they own the resource. Change <code>/api/invoices/123</code> to <code>124</code>: if you see someone else's data, it's an IDOR. Ignore <code>role</code> / <code>isAdmin</code> sent by the client and whitelist updatable fields.</span></span></label></li>
@@ -94,7 +154,7 @@
             </details>
 
             <details class="block" open>
-                <summary><h2><span>03</span>Input &amp; output handling</h2><span class="count">0/0</span></summary>
+                <summary><h2 id="input-output-handling"><span>03</span>Input &amp; output handling</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Validate on the server, query safely.</span><span class="desc">Schema-validate every input (Zod, Pydantic) and use parameterized queries only. Redirect parameters like <code>?next=</code> accept only relative paths.</span></span></label></li>
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">No unescaped HTML.</span><span class="desc">Grep for <code>dangerouslySetInnerHTML</code>, <code>innerHTML</code>, <code>v-html</code>. Sanitize with DOMPurify if you must, and treat LLM output the same way.</span></span></label></li>
@@ -104,7 +164,7 @@
             </details>
 
             <details class="block" open>
-                <summary><h2><span>04</span>API &amp; backend</h2><span class="count">0/0</span></summary>
+                <summary><h2 id="api-backend"><span>04</span>API &amp; backend</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li class="crit"><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Rate limits and cost caps.<span class="tag">critical</span></span><span class="desc">On login, sign-up, password reset, and anything that calls an LLM or sends email/SMS. Cap usage per user, not just globally.</span></span></label></li>
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Webhooks are verified.</span><span class="desc">Check the signature of every Stripe or payment webhook. Otherwise anyone can POST "payment succeeded".</span></span></label></li>
@@ -114,7 +174,7 @@
             </details>
 
             <details class="block" open>
-                <summary><h2><span>05</span>Dependencies</h2><span class="count">0/0</span></summary>
+                <summary><h2 id="dependencies"><span>05</span>Dependencies</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Every package is real and the right one.</span><span class="desc">LLMs hallucinate package names and attackers register them (slopsquatting). Check downloads, maintainer and repo before installing.</span></span></label></li>
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Lockfile committed, vulnerabilities checked.</span><span class="desc">Run <code>npm audit</code> / <code>pip-audit</code> and enable Dependabot or Renovate.</span></span></label></li>
@@ -122,7 +182,7 @@
             </details>
 
             <details class="block" open>
-                <summary><h2><span>06</span>LLM features</h2><span class="count">0/0</span></summary>
+                <summary><h2 id="llm-features"><span>06</span>LLM features</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Assume prompt injection.</span><span class="desc">Any text the model reads (user input, web pages, documents, emails) can carry instructions. Model output is untrusted input.</span></span></label></li>
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Authorization lives in the tools, not the prompt.</span><span class="desc">Each tool checks permissions server-side for the real user, with least privilege and human confirmation for destructive actions. Filter RAG results by user or tenant.</span></span></label></li>
@@ -131,7 +191,7 @@
             </details>
 
             <details class="block" open>
-                <summary><h2><span>07</span>Deployment</h2><span class="count">0/0</span></summary>
+                <summary><h2 id="deployment"><span>07</span>Deployment</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">HTTPS and security headers.</span><span class="desc">HSTS, <code>Content-Security-Policy</code>, <code>X-Content-Type-Options: nosniff</code>, <code>frame-ancestors</code>.</span></span></label></li>
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Storage is private by default.</span><span class="desc">Buckets are not public; user files are served with signed URLs.</span></span></label></li>
@@ -141,7 +201,7 @@
             </details>
 
             <details class="block" open>
-                <summary><h2><span>08</span>Your AI coding agent</h2><span class="count">0/0</span></summary>
+                <summary><h2 id="your-ai-coding-agent"><span>08</span>Your AI coding agent</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li class="crit"><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">No production credentials.<span class="tag">critical</span></span><span class="desc">The agent works against a dev database with scoped tokens.</span></span></label></li>
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Irreversible actions need a human.</span><span class="desc">No auto-approve for migrations, deletes, deploys or <code>git push --force</code>.</span></span></label></li>
@@ -150,7 +210,7 @@
             </details>
 
             <details class="block" open>
-                <summary><h2><span>09</span>Process</h2><span class="count">0/0</span></summary>
+                <summary><h2 id="process"><span>09</span>Process</h2><span class="count">0/0</span></summary>
                 <ul class="checks">
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Read the diff.</span><span class="desc">Especially auth, database and anything touching money. Ask the AI for a security review too, then verify it.</span></span></label></li>
                     <li><label class="item"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ttl">Attack it yourself.</span><span class="desc">Two accounts, browser dev tools, try to reach each other's data. Add a scanner like Semgrep or OWASP ZAP.</span></span></label></li>
@@ -169,12 +229,15 @@
         </article>
     </main>
 
-    <footer>
-        <div class="page">
-            <span>© 2026 José Antonio Nicolás Navarro</span>
-            <a href="index.html">All posts</a>
-        </div>
-    </footer>
+    <aside class="w next">
+<h2>Keep reading</h2>
+<ul class="posts">
+<li><a href="xz-utils-backdoor.html"><h3>Half a Second Too Slow: the xz-utils Backdoor</h3><p>How a two-year social engineering campaign against a lone maintainer nearly backdoored SSH across Linux, how the payload hid in plain sight, and the half-second delay that exposed it.</p></a></li>
+<li><a href="llm-scaling-laws.html"><h3>Bigger Is Predictable: a Short History of LLM Scaling Laws</h3><p>From Baidu's power laws and Kaplan et al. to Chinchilla, overtrained small models, the data wall and test-time compute: what each scaling law said and what held up.</p></a></li>
+</ul>
+</aside>
+
+<footer id="contact"><div class="w"><strong>Working on AI or cybersecurity? I'm happy to talk.</strong><span><a href="https://www.linkedin.com/in/jos%C3%A9-antonio-nicol%C3%A1s-navarro-892b541b5/">LinkedIn</a><a href="https://github.com/Tohzzicklao">GitHub</a></span></div></footer>
 
     <script>
         (() => {

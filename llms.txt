@@ -1,10 +1,10 @@
 # José Antonio Nicolás Navarro
 
-> R&D Engineer at Zepo (Madrid) working on AI for cybersecurity and human risk: detecting social engineering across email, chat, voice and video (phishing, vishing, deepfakes). MSc in Artificial Intelligence (UPM) and MSc in Cybersecurity (UOC).
+> R&D Engineer at Zepo (Madrid) working on AI for cybersecurity: detecting social engineering across email, chat, voice and video (phishing, vishing, deepfakes). MSc in Artificial Intelligence (UPM) and MSc in Cybersecurity (UOC).
 
 ## Profile
 
-- [Home](https://tohzzicklao.github.io/index.html): experience, featured projects, skills, education, awards and publications
+- [Home](https://tohzzicklao.github.io/index.html): experience, education, awards, research and personal projects
 
 ## Projects
 
@@ -22,5 +22,6 @@
 
 ## Optional
 
+- [RSS feed](https://tohzzicklao.github.io/feed.xml)
 - [GitHub](https://github.com/Tohzzicklao)
 - [LinkedIn](https://www.linkedin.com/in/jos%C3%A9-antonio-nicol%C3%A1s-navarro-892b541b5/)

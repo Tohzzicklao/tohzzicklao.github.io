@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog | José Antonio Nicolás Navarro</title>
+    <link>https://tohzzicklao.github.io/blog/index.html</link>
+    <description>Write-ups on AI and cybersecurity.</description>
+    <language>en</language>
+    <atom:link href="https://tohzzicklao.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Security Checklist for Vibecoded Apps</title>
+      <link>https://tohzzicklao.github.io/blog/vibecoded-security-checklist.html</link>
+      <guid>https://tohzzicklao.github.io/blog/vibecoded-security-checklist.html</guid>
+      <pubDate>Mon, 19 Oct 2026 09:00:00 +0000</pubDate>
+      <description>A practical security checklist for apps built with AI coding assistants: secrets, auth, input handling, dependencies, LLM features and deployment.</description>
+    </item>
+    <item>
+      <title>Lying from Ring -1: the Denuvo Hypervisor Bypass</title>
+      <link>https://tohzzicklao.github.io/blog/denuvo-hypervisor-bypass.html</link>
+      <guid>https://tohzzicklao.github.io/blog/denuvo-hypervisor-bypass.html</guid>
+      <pubDate>Fri, 02 Oct 2026 09:00:00 +0000</pubDate>
+      <description>An educational look at the hypervisor-based Denuvo bypass: how it works conceptually, what it costs users, and what it teaches about trusting the client.</description>
+    </item>
+    <item>
+      <title>Inside Denuvo: How the Most Hated DRM Actually Works</title>
+      <link>https://tohzzicklao.github.io/blog/how-denuvo-works.html</link>
+      <guid>https://tohzzicklao.github.io/blog/how-denuvo-works.html</guid>
+      <pubDate>Thu, 10 Sep 2026 09:00:00 +0000</pubDate>
+      <description>How Denuvo Anti-Tamper works: hardware-bound tokens, stolen constants, a custom VM, integrity tripwires, performance and the economics of buying time.</description>
+    </item>
+    <item>
+      <title>Bigger Is Predictable: a Short History of LLM Scaling Laws</title>
+      <link>https://tohzzicklao.github.io/blog/llm-scaling-laws.html</link>
+      <guid>https://tohzzicklao.github.io/blog/llm-scaling-laws.html</guid>
+      <pubDate>Wed, 12 Aug 2026 09:00:00 +0000</pubDate>
+      <description>A history of LLM scaling laws: from Baidu's power laws and Kaplan et al. to Chinchilla, overtrained small models, the data wall and test-time compute.</description>
+    </item>
+    <item>
+      <title>Half a Second Too Slow: the xz-utils Backdoor</title>
+      <link>https://tohzzicklao.github.io/blog/xz-utils-backdoor.html</link>
+      <guid>https://tohzzicklao.github.io/blog/xz-utils-backdoor.html</guid>
+      <pubDate>Tue, 07 Jul 2026 09:00:00 +0000</pubDate>
+      <description>The xz-utils backdoor (CVE-2024-3094): a two-year social engineering campaign, a payload hidden in test files, and the half-second delay that exposed it.</description>
+    </item>
+    <item>
+      <title>Who Buys the Fords? AI and the Economy Without Customers</title>
+      <link>https://tohzzicklao.github.io/blog/who-buys-the-fords.html</link>
+      <guid>https://tohzzicklao.github.io/blog/who-buys-the-fords.html</guid>
+      <pubDate>Sat, 20 Jun 2026 09:00:00 +0000</pubDate>
+      <description>If AI lets every company cut its workforce, who is left to buy what they sell? An essay on wages, customers, horses, petrostates and who owns the machines.</description>
+    </item>
+  </channel>
+</rss>

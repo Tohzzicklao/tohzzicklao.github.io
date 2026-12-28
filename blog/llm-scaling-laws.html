@@ -8,38 +8,120 @@
     <meta property="og:description" content="A history of LLM scaling laws, from Kaplan to Chinchilla to test-time compute.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tohzzicklao.github.io/blog/llm-scaling-laws.html">
-    <meta name="theme-color" content="#f4aebb">
+    <meta name="theme-color" content="#1f2124">
     <link rel="canonical" href="https://tohzzicklao.github.io/blog/llm-scaling-laws.html">
-    <title>LLM Scaling Laws | José Antonio Nicolás</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff8674'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
+    <meta property="og:site_name" content="José Antonio Nicolás Navarro">
+    <meta property="og:image" content="https://tohzzicklao.github.io/img/og/llm-scaling-laws.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bigger Is Predictable: a Short History of LLM Scaling Laws">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="author" content="José Antonio Nicolás Navarro">
+    <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+    <meta property="article:published_time" content="2026-08-12">
+    <meta property="article:author" content="https://tohzzicklao.github.io/">
+    <link rel="alternate" type="application/rss+xml" title="Blog | José Antonio Nicolás Navarro" href="../feed.xml">
+    <title>LLM Scaling Laws: a Short History, Kaplan to Chinchilla</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2393c5ee'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://tohzzicklao.github.io/blog/llm-scaling-laws.html#article",
+      "headline": "Bigger Is Predictable: a Short History of LLM Scaling Laws",
+      "description": "A history of LLM scaling laws: from Baidu's power laws and Kaplan et al. to Chinchilla, overtrained small models, the data wall and test-time compute.",
+      "url": "https://tohzzicklao.github.io/blog/llm-scaling-laws.html",
+      "mainEntityOfPage": "https://tohzzicklao.github.io/blog/llm-scaling-laws.html",
+      "image": "https://tohzzicklao.github.io/img/og/llm-scaling-laws.png",
+      "datePublished": "2026-08-12",
+      "inLanguage": "en",
+      "wordCount": 2732,
+      "author": {
+        "@type": "Person",
+        "@id": "https://tohzzicklao.github.io/#person",
+        "name": "José Antonio Nicolás Navarro",
+        "url": "https://tohzzicklao.github.io/"
+      },
+      "publisher": {
+        "@id": "https://tohzzicklao.github.io/#person"
+      },
+      "isPartOf": {
+        "@id": "https://tohzzicklao.github.io/blog/index.html#blog"
+      },
+      "citation": [
+        "https://arxiv.org/abs/1712.00409",
+        "http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
+        "https://arxiv.org/abs/2001.08361",
+        "https://arxiv.org/abs/2005.14165",
+        "https://arxiv.org/abs/2203.15556",
+        "https://arxiv.org/abs/2406.12907",
+        "https://arxiv.org/abs/2404.10102",
+        "https://arxiv.org/abs/2206.07682",
+        "https://arxiv.org/abs/2304.15004",
+        "https://arxiv.org/abs/2401.00448",
+        "https://ai.meta.com/blog/meta-llama-3/",
+        "https://arxiv.org/abs/2211.04325",
+        "https://epoch.ai/trends",
+        "https://epoch.ai/data-insights/training-compute-decomposition",
+        "https://arxiv.org/abs/2305.16264",
+        "https://www.computing.co.uk/news/2024/ai/sutskever-warns-ai-will-become-less-predictable",
+        "https://arxiv.org/abs/2408.03314",
+        "https://openai.com/index/learning-to-reason-with-llms/",
+        "https://arxiv.org/abs/2501.12948",
+        "https://arxiv.org/abs/2503.14499"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tohzzicklao.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tohzzicklao.github.io/blog/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bigger Is Predictable: a Short History of LLM Scaling Laws",
+          "item": "https://tohzzicklao.github.io/blog/llm-scaling-laws.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body>
-
-    <header class="cover c-scaling">
-        <div class="page">
+    <header class="top"><div class="w">
         <nav class="nav">
-            <a href="../index.html">José Antonio Nicolás</a>
+            <a href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg></a>
             <div>
-                <a href="index.html">Blog</a>
-                <a href="../index.html#projects">Projects</a>
                 <a href="../index.html#experience">Experience</a>
+                <a href="../index.html#education">Education</a>
                 <a href="../index.html#research">Research</a>
-                <a href="../index.html#contact">Contact</a>
+                <a href="../index.html#projects">Personal projects</a>
+                <a href="index.html">Blog</a>
+                <a href="#contact">Contact</a>
             </div>
         </nav>
-        <div class="cover-in">
-            <div>
-                <h1>Bigger is predictable: a short history of LLM scaling laws</h1>
-                <p class="meta">Deep dive, August 12, 2026</p>
-            </div>
-            <img src="covers/llm-scaling-laws.svg" alt="" width="400" height="400">
+        <div class="head">
+            <h1>Bigger is predictable: a short history of LLM scaling laws</h1>
+            <p class="meta">Deep dive, <time datetime="2026-08-12">August 12, 2026</time>, by <a class="nb" rel="author" href="../index.html">José Antonio Nicolás Navarro</a></p>
         </div>
-        </div>
-    </header>
+    </div></header>
 
     <main>
         <article class="wrap">
@@ -57,7 +139,7 @@
             </div>
 
             <section class="prose">
-                <h2><span>01</span>Before the transformers: 2017</h2>
+                <h2 id="before-the-transformers-2017"><span>01</span>Before the transformers: 2017</h2>
                 <p>
                     The idea is older than GPT. In December 2017, a team at Baidu Research led by Joel Hestness trained models across
                     four domains (machine translation, language modeling, image classification and speech recognition) on growing
@@ -75,7 +157,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>02</span>Kaplan et al., 2020: the power laws</h2>
+                <h2 id="kaplan-et-al-2020-the-power-laws"><span>02</span>Kaplan et al., 2020: the power laws</h2>
                 <p>
                     The paper that turned the intuition into a recipe came out of OpenAI in January 2020. Jared Kaplan and colleagues
                     (several of whom would go on to found Anthropic) trained hundreds of transformer language models and measured
@@ -111,7 +193,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>03</span>Chinchilla, 2022: everyone was undertrained</h2>
+                <h2 id="chinchilla-2022-everyone-was-undertrained"><span>03</span>Chinchilla, 2022: everyone was undertrained</h2>
                 <p>
                     In March 2022, DeepMind's Jordan Hoffmann and colleagues published what everyone now calls the Chinchilla paper.
                     Its abstract contains one of the more consequential sentences in recent ML: "We find that current large language
@@ -151,7 +233,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>04</span>Why Kaplan and Chinchilla disagreed</h2>
+                <h2 id="why-kaplan-and-chinchilla-disagreed"><span>04</span>Why Kaplan and Chinchilla disagreed</h2>
                 <p>
                     Two careful teams, similar methods, very different answers (<code>N ∝ C<sup>0.73</sup></code> versus
                     <code>N ∝ C<sup>0.5</sup></code>). Science is hard, and harder when every data point costs a GPU cluster. For a while the usual explanation was learning-rate schedules: Kaplan's runs
@@ -178,7 +260,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>05</span>Emergence, or a trick of the metric?</h2>
+                <h2 id="emergence-or-a-trick-of-the-metric"><span>05</span>Emergence, or a trick of the metric?</h2>
                 <p>
                     Smooth loss curves raised an obvious question: if loss improves gradually, why do some <em>capabilities</em> seem
                     to switch on suddenly? In June 2022, Jason Wei and colleagues catalogued dozens of tasks, like multi-step arithmetic,
@@ -201,7 +283,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>06</span>Beyond Chinchilla: training for inference</h2>
+                <h2 id="beyond-chinchilla-training-for-inference"><span>06</span>Beyond Chinchilla: training for inference</h2>
                 <p>
                     Chinchilla answers a specific question: what's the best model for a fixed <em>training</em> budget? But a model
                     that's going to serve millions of users spends far more compute on inference than it ever did in training, and
@@ -228,7 +310,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>07</span>The data wall</h2>
+                <h2 id="the-data-wall"><span>07</span>The data wall</h2>
                 <p>
                     Overtraining, though, makes another problem worse. If every model wants trillions of tokens, and data has to grow as
                     fast as parameters, sooner or later you run out of internet. It's finite; it just never felt that way. Epoch AI's Pablo Villalobos and colleagues estimated
@@ -253,7 +335,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>08</span>A new axis: test-time compute</h2>
+                <h2 id="a-new-axis-test-time-compute"><span>08</span>A new axis: test-time compute</h2>
                 <p>
                     If you can't make pre-training much bigger, scale something else. If the model can't get bigger, let it think
                     longer: a strategy also popular with students during exams. In August 2024, Charlie Snell and colleagues
@@ -290,7 +372,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>09</span>Scaling what we actually care about</h2>
+                <h2 id="scaling-what-we-actually-care-about"><span>09</span>Scaling what we actually care about</h2>
                 <p>
                     Loss is a convenient thing to scale, but nobody buys a model for its perplexity. The more interesting recent
                     question is whether <em>useful capability</em> also follows a trend. METR's attempt is my favourite: measure the
@@ -306,7 +388,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>10</span>What actually held up</h2>
+                <h2 id="what-actually-held-up"><span>10</span>What actually held up</h2>
                 <p>
                     Looking back over almost a decade, the specific numbers have aged badly. Kaplan's exponents were biased,
                     Chinchilla's coefficients were disputed, the 20-tokens-per-parameter rule is ignored by nearly every production
@@ -329,7 +411,7 @@
             </p>
 
             <section class="sources">
-                <h2>Sources</h2>
+                <h2 id="sources">Sources</h2>
                 <ol>
                     <li id="src-1"><a href="https://arxiv.org/abs/1712.00409" target="_blank" rel="noopener">Deep Learning Scaling is Predictable, Empirically</a>, Hestness et al., Baidu Research, December 2017.</li>
                     <li id="src-2"><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" target="_blank" rel="noopener">The Bitter Lesson</a>, Rich Sutton, March 2019.</li>
@@ -355,12 +437,15 @@
         </article>
     </main>
 
-    <footer>
-        <div class="page">
-            <span>© 2026 José Antonio Nicolás Navarro</span>
-            <a href="index.html">All posts</a>
-        </div>
-    </footer>
+    <aside class="w next">
+<h2>Keep reading</h2>
+<ul class="posts">
+<li><a href="who-buys-the-fords.html"><h3>Who Buys the Fords? AI and the Economy Without Customers</h3><p>If AI lets every company cut its workforce, who is left to buy what they sell? An essay on wages, customers, horses, petrostates and who owns the machines.</p></a></li>
+<li><a href="vibecoded-security-checklist.html"><h3>Security Checklist for Vibecoded Apps</h3><p>A practical checklist for apps built with AI coding assistants: secrets, authorization, input handling, dependencies, LLM features and deployment.</p></a></li>
+</ul>
+</aside>
+
+<footer id="contact"><div class="w"><strong>Working on AI or cybersecurity? I'm happy to talk.</strong><span><a href="https://www.linkedin.com/in/jos%C3%A9-antonio-nicol%C3%A1s-navarro-892b541b5/">LinkedIn</a><a href="https://github.com/Tohzzicklao">GitHub</a></span></div></footer>
 
 </body>
 </html>

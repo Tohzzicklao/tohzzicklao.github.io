@@ -3,43 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The story of the xz-utils backdoor (CVE-2024-3094): a two-year social engineering campaign against a lone maintainer, a payload hidden in test files, and the half-second delay that exposed it.">
+    <meta name="description" content="The xz-utils backdoor (CVE-2024-3094): a two-year social engineering campaign, a payload hidden in test files, and the half-second delay that exposed it.">
     <meta property="og:title" content="Half a Second Too Slow: the xz-utils Backdoor">
     <meta property="og:description" content="How a two-year social engineering campaign nearly backdoored SSH across Linux, and how it was caught.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tohzzicklao.github.io/blog/xz-utils-backdoor.html">
-    <meta name="theme-color" content="#f7c815">
+    <meta name="theme-color" content="#1f2124">
     <link rel="canonical" href="https://tohzzicklao.github.io/blog/xz-utils-backdoor.html">
-    <title>The xz-utils Backdoor | José Antonio Nicolás</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff8674'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
+    <meta property="og:site_name" content="José Antonio Nicolás Navarro">
+    <meta property="og:image" content="https://tohzzicklao.github.io/img/og/xz-utils-backdoor.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Half a Second Too Slow: the xz-utils Backdoor">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="author" content="José Antonio Nicolás Navarro">
+    <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+    <meta property="article:published_time" content="2026-07-07">
+    <meta property="article:author" content="https://tohzzicklao.github.io/">
+    <link rel="alternate" type="application/rss+xml" title="Blog | José Antonio Nicolás Navarro" href="../feed.xml">
+    <title>The xz-utils Backdoor (CVE-2024-3094) Explained</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2393c5ee'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='700' text-anchor='middle' fill='%2317171a'%3EJA%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://tohzzicklao.github.io/blog/xz-utils-backdoor.html#article",
+      "headline": "Half a Second Too Slow: the xz-utils Backdoor",
+      "description": "The xz-utils backdoor (CVE-2024-3094): a two-year social engineering campaign, a payload hidden in test files, and the half-second delay that exposed it.",
+      "url": "https://tohzzicklao.github.io/blog/xz-utils-backdoor.html",
+      "mainEntityOfPage": "https://tohzzicklao.github.io/blog/xz-utils-backdoor.html",
+      "image": "https://tohzzicklao.github.io/img/og/xz-utils-backdoor.png",
+      "datePublished": "2026-07-07",
+      "inLanguage": "en",
+      "wordCount": 2208,
+      "author": {
+        "@type": "Person",
+        "@id": "https://tohzzicklao.github.io/#person",
+        "name": "José Antonio Nicolás Navarro",
+        "url": "https://tohzzicklao.github.io/"
+      },
+      "publisher": {
+        "@id": "https://tohzzicklao.github.io/#person"
+      },
+      "isPartOf": {
+        "@id": "https://tohzzicklao.github.io/blog/index.html#blog"
+      },
+      "citation": [
+        "https://www.openwall.com/lists/oss-security/2024/03/29/4",
+        "https://research.swtch.com/xz-timeline",
+        "https://en.wikipedia.org/wiki/XZ_Utils_backdoor",
+        "https://tukaani.org/xz-backdoor/",
+        "https://github.com/amlweems/xzbot",
+        "https://openssf.org/blog/2024/04/15/open-source-security-openssf-and-openjs-foundations-issue-alert-for-social-engineering-takeovers-of-open-source-projects/",
+        "https://xkcd.com/2347/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tohzzicklao.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tohzzicklao.github.io/blog/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Half a Second Too Slow: the xz-utils Backdoor",
+          "item": "https://tohzzicklao.github.io/blog/xz-utils-backdoor.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body>
-
-    <header class="cover c-xz">
-        <div class="page">
+    <header class="top"><div class="w">
         <nav class="nav">
-            <a href="../index.html">José Antonio Nicolás</a>
+            <a href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg></a>
             <div>
-                <a href="index.html">Blog</a>
-                <a href="../index.html#projects">Projects</a>
                 <a href="../index.html#experience">Experience</a>
+                <a href="../index.html#education">Education</a>
                 <a href="../index.html#research">Research</a>
-                <a href="../index.html#contact">Contact</a>
+                <a href="../index.html#projects">Personal projects</a>
+                <a href="index.html">Blog</a>
+                <a href="#contact">Contact</a>
             </div>
         </nav>
-        <div class="cover-in">
-            <div>
-                <h1>Half a second too slow: the <span class="nb">xz-utils</span> backdoor</h1>
-                <p class="meta">Deep dive, July 7, 2026</p>
-            </div>
-            <img src="covers/xz-utils-backdoor.svg" alt="" width="400" height="400">
+        <div class="head">
+            <h1>Half a second too slow: the <span class="nb">xz-utils</span> backdoor</h1>
+            <p class="meta">Deep dive, <time datetime="2026-07-07">July 7, 2026</time>, by <a class="nb" rel="author" href="../index.html">José Antonio Nicolás Navarro</a></p>
         </div>
-        </div>
-    </header>
+    </div></header>
 
     <main>
         <article class="wrap">
@@ -65,7 +134,7 @@
             </div>
 
             <section class="prose">
-                <h2><span>01</span>The most boring critical software you've never thought about</h2>
+                <h2 id="the-most-boring-critical-software-youve-never-thought-about"><span>01</span>The most boring critical software you've never thought about</h2>
                 <p>
                     XZ Utils is a data compression package. Its library, <code>liblzma</code>, is installed on essentially every
                     Linux distribution, because package managers, kernels and countless tools need to decompress things. It's the
@@ -80,7 +149,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>02</span>Act I: a helpful stranger</h2>
+                <h2 id="act-i-a-helpful-stranger"><span>02</span>Act I: a helpful stranger</h2>
                 <p>
                     On October 29, 2021, a contributor calling themselves <strong>Jia Tan</strong> sent their first patch to the xz
                     mailing list. It added an <code>.editorconfig</code> file. A month later came a fix for a reproducible build problem.
@@ -94,7 +163,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>03</span>Act II: the pressure campaign</h2>
+                <h2 id="act-ii-the-pressure-campaign"><span>03</span>Act II: the pressure campaign</h2>
                 <p>
                     In April 2022, a new name appeared on the list. "Jigar Kumar" complained that patches weren't landing: "Patches
                     spend years on this mailing list." A month later: "Over 1 month and no closer to being merged." In June:
@@ -125,7 +194,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>04</span>Act III: the keys to the house</h2>
+                <h2 id="act-iii-the-keys-to-the-house"><span>04</span>Act III: the keys to the house</h2>
                 <p>
                     What followed was a slow, methodical accumulation of control. Each step was small and plausible on its own; it
                     only looks sinister when you line them up:<sup class="cite"><a href="#src-2">2</a></sup>
@@ -152,7 +221,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>05</span>Hiding in plain sight</h2>
+                <h2 id="hiding-in-plain-sight"><span>05</span>Hiding in plain sight</h2>
                 <p>
                     On February 23, 2024, the payload went in. Not as code, but as two binary files in the test suite, with
                     reassuringly boring names like <code>bad-3-corrupt_lzma2.xz</code>.<sup class="cite"><a href="#src-1">1</a>,<a href="#src-2">2</a></sup>
@@ -180,7 +249,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>06</span>Why SSH?</h2>
+                <h2 id="why-ssh"><span>06</span>Why SSH?</h2>
                 <p>
                     Here's the clever bit. OpenSSH doesn't use <code>liblzma</code>. But several distributions, including Debian and
                     Fedora, patch <code>sshd</code> to notify systemd when it starts, and that pulls in <code>libsystemd</code>, which
@@ -215,7 +284,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>07</span>Half a second</h2>
+                <h2 id="half-a-second"><span>07</span>Half a second</h2>
                 <p>
                     And then it was all undone by a benchmark. Andres Freund, a PostgreSQL developer working at Microsoft, had been noticing
                     "a few odd symptoms" on his Debian unstable machines for weeks: SSH logins using a lot of CPU, and Valgrind
@@ -251,7 +320,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>08</span>Who was Jia Tan?</h2>
+                <h2 id="who-was-jia-tan"><span>08</span>Who was Jia Tan?</h2>
                 <p>
                     Nobody knows, at least not publicly. The name, the time zones in the commits and the accounts around it have all
                     been picked apart, and none of it leads anywhere solid, which is itself a kind of answer. Two-plus years of patient
@@ -269,7 +338,7 @@
             </section>
 
             <section class="prose">
-                <h2><span>09</span>What defenders should take from this</h2>
+                <h2 id="what-defenders-should-take-from-this"><span>09</span>What defenders should take from this</h2>
                 <p>
                     <strong>The attack surface was a person.</strong> Every technical step depended on Jia Tan first becoming
                     trusted, and that trust came from a social engineering campaign aimed at someone who was overworked and honest
@@ -303,7 +372,7 @@
             </p>
 
             <section class="sources">
-                <h2>Sources</h2>
+                <h2 id="sources">Sources</h2>
                 <ol>
                     <li id="src-1"><a href="https://www.openwall.com/lists/oss-security/2024/03/29/4" target="_blank" rel="noopener">backdoor in upstream xz/liblzma leading to ssh server compromise</a>, Andres Freund, oss-security, March 29, 2024. Original disclosure, timings, build conditions, sshd hook.</li>
                     <li id="src-2"><a href="https://research.swtch.com/xz-timeline" target="_blank" rel="noopener">Timeline of the xz open source attack</a>, Russ Cox. Mailing list quotes, maintainer handover, releases and distribution pushes.</li>
@@ -317,12 +386,15 @@
         </article>
     </main>
 
-    <footer>
-        <div class="page">
-            <span>© 2026 José Antonio Nicolás Navarro</span>
-            <a href="index.html">All posts</a>
-        </div>
-    </footer>
+    <aside class="w next">
+<h2>Keep reading</h2>
+<ul class="posts">
+<li><a href="vibecoded-security-checklist.html"><h3>Security Checklist for Vibecoded Apps</h3><p>A practical checklist for apps built with AI coding assistants: secrets, authorization, input handling, dependencies, LLM features and deployment.</p></a></li>
+<li><a href="denuvo-hypervisor-bypass.html"><h3>Lying from Ring -1: the Denuvo Hypervisor Bypass</h3><p>An educational look at how hypervisor-based bypasses defeat Denuvo without touching its code, what they cost users, and what they teach about trusting the client.</p></a></li>
+</ul>
+</aside>
+
+<footer id="contact"><div class="w"><strong>Working on AI or cybersecurity? I'm happy to talk.</strong><span><a href="https://www.linkedin.com/in/jos%C3%A9-antonio-nicol%C3%A1s-navarro-892b541b5/">LinkedIn</a><a href="https://github.com/Tohzzicklao">GitHub</a></span></div></footer>
 
 </body>
 </html>
